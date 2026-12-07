@@ -1,0 +1,6 @@
+INSERT INTO event (title, club_name, category, venue, start_at, seat_limit, seats_taken) VALUES
+                                                                                             ('Web Development Bootcamp',   'Coding Club',   'Workshop',    'Lab 3, IT Building', '2026-12-15 10:00', 60,  42),
+                                                                                             ('AI & Machine Learning Talk', 'Tech Society',  'Seminar',     'Main Auditorium',    '2026-12-18 14:30', 200, 200),
+                                                                                             ('Inter-College Hackathon',    'Coding Club',   'Competition', 'Innovation Hub',     '2026-12-20 09:00', 120, 75),
+                                                                                             ('Photography Walk',           'Arts Club',     'Activity',    'Campus Main Gate',   '2026-12-22 07:00', 30,  12),
+                                                                                             ('Resume Building Workshop',   'Placement Cell','Workshop',    'Seminar Hall B',     '2026-12-27 11:00', 80,  20);

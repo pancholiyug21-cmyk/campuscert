@@ -1,10 +1,16 @@
 package com.campuscert.campuscert.model;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "event")
 public class Event {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String title;
     private String clubName;
     private String category;
@@ -13,17 +19,8 @@ public class Event {
     private int seatLimit;
     private int seatsTaken;
 
-    public Event(Long id, String title, String clubName, String category,
-                 String venue, LocalDateTime startAt, int seatLimit, int seatsTaken) {
-        this.id = id;
-        this.title = title;
-        this.clubName = clubName;
-        this.category = category;
-        this.venue = venue;
-        this.startAt = startAt;
-        this.seatLimit = seatLimit;
-        this.seatsTaken = seatsTaken;
-    }
+    // JPA needs an empty constructor to create objects from database rows
+    protected Event() {}
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
@@ -34,6 +31,7 @@ public class Event {
     public int getSeatLimit() { return seatLimit; }
     public int getSeatsTaken() { return seatsTaken; }
 
+    // Calculated values: not stored in the database
     public int getSeatsLeft() { return seatLimit - seatsTaken; }
     public boolean isFull() { return getSeatsLeft() <= 0; }
 }
