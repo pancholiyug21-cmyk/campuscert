@@ -21,6 +21,17 @@ public class Event {
 
     // JPA needs an empty constructor to create objects from database rows
     protected Event() {}
+    // Used when creating a new event from the form
+    public Event(String title, String clubName, String category,
+                 String venue, LocalDateTime startAt, int seatLimit) {
+        this.title = title;
+        this.clubName = clubName;
+        this.category = category;
+        this.venue = venue;
+        this.startAt = startAt;
+        this.seatLimit = seatLimit;
+        this.seatsTaken = 0;
+    }
 
     public Long getId() { return id; }
     public String getTitle() { return title; }

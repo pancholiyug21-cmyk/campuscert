@@ -8,9 +8,12 @@
 
 <main class="container">
 
-    <div class="page-header">
-        <h1>Upcoming events</h1>
-        <p th:text="${events.size()} + ' events open for registration'">0 events</p>
+    <div class="page-header page-header-row">
+        <div>
+            <h1>Upcoming events</h1>
+            <p th:text="${events.size()} + ' events open for registration'">0 events</p>
+        </div>
+        <a th:href="@{/events/new}" class="btn">+ Create event</a>
     </div>
 
     <section class="grid">
@@ -18,7 +21,7 @@
 
             <span class="badge" th:text="${event.category}">Category</span>
 
-            <h3 th:text="${event.title}">Event title</h3>
+            <h3><a th:href="@{/events/{id}(id=${event.id})}" th:text="${event.title}" class="card-title-link">Event title</a></h3>
             <p class="club" th:text="'by ' + ${event.clubName}">by Club</p>
 
             <ul class="event-meta">

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head(${event.title})}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <a th:href="@{/events}" class="back-link">← Back to events</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+
+    <div class="detail-card">
+        <span class="badge" th:text="${event.category}">Category</span>
+        <h1 th:text="${event.title}">Event title</h1>
+        <p class="club" th:text="'Organised by ' + ${event.clubName}">Organised by Club</p>
+
+        <div class="detail-grid">
+            <div>
+                <p class="detail-label">📅 Date &amp; time</p>
+                <p th:text="${#temporals.format(event.startAt, 'EEEE, dd MMMM yyyy, hh:mm a')}">date</p>
+            </div>
+            <div>
+                <p class="detail-label">📍 Venue</p>
+                <p th:text="${event.venue}">venue</p>
+            </div>
+            <div>
+                <p class="detail-label">🎟️ Seats</p>
+                <p th:text="${event.seatsLeft} + ' of ' + ${event.seatLimit} + ' left'">seats</p>
+            </div>
+        </div>
+
+        <a href="#" class="btn" th:unless="${event.full}">Register for this event</a>
+        <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Create event')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <a th:href="@{/events}" class="back-link">← Back to events</a>
+        <h1>Create an event</h1>
+        <p>Fill in the details. Students will see it on the events page.</p>
+    </div>
+
+    <form th:action="@{/events}" th:object="${eventForm}" method="post" class="form-card" novalidate>
+
+        <div class="form-group">
+            <label for="title">Event title</label>
+            <input type="text" th:field="*{title}" placeholder="e.g. Web Development Bootcamp"
+                   th:classappend="${#fields.hasErrors('title')} ? 'input-error'">
+            <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Error</p>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="clubName">Club name</label>
+                <input type="text" th:field="*{clubName}" placeholder="e.g. Coding Club"
+                       th:classappend="${#fields.hasErrors('clubName')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('clubName')}" th:errors="*{clubName}">Error</p>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select th:field="*{category}"
+                        th:classappend="${#fields.hasErrors('category')} ? 'input-error'">
+                    <option value="">-- Choose a category --</option>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}">Workshop</option>
+                </select>
+                <p class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Error</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="venue">Venue</label>
+            <input type="text" th:field="*{venue}" placeholder="e.g. Main Auditorium"
+                   th:classappend="${#fields.hasErrors('venue')} ? 'input-error'">
+            <p class="error" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}">Error</p>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="startAt">Date and time</label>
+                <input type="datetime-local" th:field="*{startAt}"
+                       th:classappend="${#fields.hasErrors('startAt')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('startAt')}" th:errors="*{startAt}">Error</p>
+            </div>
+
+            <div class="form-group">
+                <label for="seatLimit">Seat limit</label>
+                <input type="number" th:field="*{seatLimit}" min="1" placeholder="e.g. 60"
+                       th:classappend="${#fields.hasErrors('seatLimit')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('seatLimit')}" th:errors="*{seatLimit}">Error</p>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Create event</button>
+            <a th:href="@{/events}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
