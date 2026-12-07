@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 1. HEAD fragment: takes a page title as a parameter -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' · CampusCert'">CampusCert</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- 2. NAVBAR fragment -->
+<nav th:fragment="navbar" class="navbar">
+    <a th:href="@{/}" class="logo">🎓 CampusCert</a>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/events}">Events</a>
+        <a href="#" class="btn btn-small">Login</a>
+    </div>
+</nav>
+
+<!-- 3. FOOTER fragment -->
+<footer th:fragment="footer" class="footer">
+    <p>© 2026 CampusCert · Built with Spring Boot</p>
+</footer>
+
+</body>
+</html>

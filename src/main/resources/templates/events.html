@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Events')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <h1>Upcoming events</h1>
+        <p th:text="${events.size()} + ' events open for registration'">0 events</p>
+    </div>
+
+    <section class="grid">
+        <div class="card event-card" th:each="event : ${events}">
+
+            <span class="badge" th:text="${event.category}">Category</span>
+
+            <h3 th:text="${event.title}">Event title</h3>
+            <p class="club" th:text="'by ' + ${event.clubName}">by Club</p>
+
+            <ul class="event-meta">
+                <li>📅 <span th:text="${#temporals.format(event.startAt, 'dd MMM yyyy, hh:mm a')}">date</span></li>
+                <li>📍 <span th:text="${event.venue}">venue</span></li>
+                <li>🎟️ <span th:text="${event.seatsLeft} + ' of ' + ${event.seatLimit} + ' seats left'">seats</span></li>
+            </ul>
+
+            <a href="#" class="btn" th:unless="${event.full}">Register</a>
+            <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

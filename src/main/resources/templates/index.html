@@ -1,11 +1,44 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>CampusCert</title>
-</head>
+
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+
 <body>
-<h1>Welcome to <span th:text="${appName}">App</span> 🎓</h1>
-<p>Events, QR attendance and verifiable certificates for your campus.</p>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Campus events, <span>verified</span>.</h1>
+        <p th:text="${appName} + ' lets clubs run events, take attendance by QR code, and issue certificates anyone can verify in seconds.'">
+            Description
+        </p>
+        <div class="hero-buttons">
+            <a th:href="@{/events}" class="btn">Browse events</a>
+            <a href="#" class="btn btn-outline">Verify a certificate</a>
+        </div>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Easy registration</h3>
+            <p>Students register in one click and get a personal QR pass.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>QR attendance</h3>
+            <p>Coordinators scan passes at the door. No paper sheets.</p>
+        </div>
+        <div class="card">
+            <div class="icon">✅</div>
+            <h3>Verifiable certificates</h3>
+            <p>Every certificate has a QR code recruiters can scan to confirm it's genuine.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
