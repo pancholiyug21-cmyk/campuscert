@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Manage events')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header page-header-row">
+        <div>
+            <h1>Manage events</h1>
+            <p>Drafts are only visible here. Publish an event to show it to students.</p>
+        </div>
+        <a th:href="@{/events/new}" class="btn">+ Create event</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+
+    <div class="table-card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Seats</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${events}">
+                <td>
+                    <a th:href="@{/events/{id}(id=${e.id})}" th:text="${e.title}" class="card-title-link">Title</a>
+                    <div class="muted-small" th:text="${e.clubName}">Club</div>
+                </td>
+                <td th:text="${#temporals.format(e.startAt, 'dd MMM yyyy, hh:mm a')}">date</td>
+                <td th:text="${e.seatsTaken} + ' / ' + ${e.seatLimit}">0 / 0</td>
+                <td>
+                    <span class="status status-published" th:if="${e.published}">Published</span>
+                    <span class="status status-draft" th:unless="${e.published}">Draft</span>
+                </td>
+                <td class="actions">
+                    <a th:href="@{/events/{id}/edit(id=${e.id})}" class="btn btn-small btn-outline">Edit</a>
+
+                    <form th:action="@{/events/{id}/publish(id=${e.id})}" method="post"
+                          class="inline-form" th:unless="${e.published}">
+                        <button type="submit" class="btn btn-small">Publish</button>
+                    </form>
+
+                    <form th:action="@{/events/{id}/unpublish(id=${e.id})}" method="post"
+                          class="inline-form" th:if="${e.published}">
+                        <button type="submit" class="btn btn-small btn-outline">Unpublish</button>
+                    </form>
+
+                    <form th:action="@{/events/{id}/delete(id=${e.id})}" method="post" class="inline-form"
+                          onsubmit="return confirm('Delete this event? This cannot be undone.');">
+                        <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${events.isEmpty()}">
+                <td colspan="5" class="empty">No events yet. Create your first one!</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

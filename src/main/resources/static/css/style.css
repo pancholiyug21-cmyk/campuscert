@@ -231,3 +231,35 @@ button.btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
     .form-row { grid-template-columns: 1fr; }
     .form-card, .detail-card { padding: 22px; }
 }
+/* ========== Table ========== */
+.table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin-bottom: 60px;
+}
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table th { background: #f1f5f9; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.table tr:last-child td { border-bottom: none; }
+.muted-small { color: var(--muted); font-size: 0.85rem; }
+.empty { text-align: center; color: var(--muted); padding: 40px; }
+
+.actions-col { width: 1%; white-space: nowrap; }
+.actions { display: flex; gap: 8px; flex-wrap: nowrap; }
+.inline-form { display: inline; }
+
+/* ========== Status badges ========== */
+.status { font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.status-published { background: #dcfce7; color: #166534; }
+.status-draft { background: #fef3c7; color: #92400e; }
+
+/* ========== More buttons & alerts ========== */
+.btn-danger { background: #dc2626; }
+.btn-danger:hover { background: #b91c1c; }
+
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.alert-warning a { color: #92400e; text-decoration: underline; }
+/* Outline style for <button> elements too */
+button.btn-outline { border: 2px solid var(--primary); }

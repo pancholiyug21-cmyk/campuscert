@@ -8,11 +8,16 @@
 
 <main class="container">
 
-    <div class="page-header">
+    <div class="page-header page-header-row">
         <a th:href="@{/events}" class="back-link">← Back to events</a>
+        <a th:href="@{/events/{id}/edit(id=${event.id})}" class="btn btn-small btn-outline">✏️ Edit event</a>
     </div>
 
     <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+    <div class="alert alert-warning" th:unless="${event.published}">
+        📝 This event is a <strong>draft</strong>. Students can't see it yet.
+        Publish it from <a th:href="@{/events/manage}">Manage events</a>.
+    </div>
 
     <div class="detail-card">
         <span class="badge" th:text="${event.category}">Category</span>

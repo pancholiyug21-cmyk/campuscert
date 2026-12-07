@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Create event')}"></head>
+<head th:replace="~{fragments/layout :: head(${eventId == null} ? 'Create event' : 'Edit event')}"></head>
 
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -9,12 +9,13 @@
 <main class="container">
 
     <div class="page-header">
-        <a th:href="@{/events}" class="back-link">← Back to events</a>
-        <h1>Create an event</h1>
-        <p>Fill in the details. Students will see it on the events page.</p>
+        <a th:href="@{/events/manage}" class="back-link">← Back to manage events</a>
+        <h1 th:text="${eventId == null} ? 'Create an event' : 'Edit event'">Create an event</h1>
+        <p th:text="${eventId == null} ? 'New events are saved as drafts until you publish them.' : 'Update the details below.'">Info</p>
     </div>
 
-    <form th:action="@{/events}" th:object="${eventForm}" method="post" class="form-card" novalidate>
+    <form th:action="${eventId == null} ? @{/events} : @{/events/{id}/edit(id=${eventId})}"
+          th:object="${eventForm}" method="post" class="form-card" novalidate>
 
         <div class="form-group">
             <label for="title">Event title</label>
@@ -66,8 +67,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn">Create event</button>
-            <a th:href="@{/events}" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn" th:text="${eventId == null} ? 'Create event' : 'Save changes'">Create event</button>
+            <a th:href="@{/events/manage}" class="btn btn-outline">Cancel</a>
         </div>
     </form>
 

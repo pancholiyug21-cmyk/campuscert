@@ -49,4 +49,16 @@ public class EventForm {
 
     public Integer getSeatLimit() { return seatLimit; }
     public void setSeatLimit(Integer seatLimit) { this.seatLimit = seatLimit; }
+
+    // Fill a form with an existing event's values (for the edit page)
+    public static EventForm fromEvent(com.campuscert.campuscert.model.Event event) {
+        EventForm form = new EventForm();
+        form.setTitle(event.getTitle());
+        form.setClubName(event.getClubName());
+        form.setCategory(event.getCategory());
+        form.setVenue(event.getVenue());
+        form.setStartAt(event.getStartAt());
+        form.setSeatLimit(event.getSeatLimit());
+        return form;
+    }
 }

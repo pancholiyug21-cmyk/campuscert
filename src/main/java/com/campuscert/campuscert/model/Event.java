@@ -7,6 +7,9 @@ import java.time.LocalDateTime;
 @Table(name = "event")
 public class Event {
 
+    public static final String DRAFT = "draft";
+    public static final String PUBLISHED = "published";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,10 +21,11 @@ public class Event {
     private LocalDateTime startAt;
     private int seatLimit;
     private int seatsTaken;
+    private String status;
 
-    // JPA needs an empty constructor to create objects from database rows
     protected Event() {}
-    // Used when creating a new event from the form
+
+    // New events always start as drafts
     public Event(String title, String clubName, String category,
                  String venue, LocalDateTime startAt, int seatLimit) {
         this.title = title;
@@ -31,7 +35,22 @@ public class Event {
         this.startAt = startAt;
         this.seatLimit = seatLimit;
         this.seatsTaken = 0;
+        this.status = DRAFT;
     }
+
+    // Used by the edit form
+    public void updateDetails(String title, String clubName, String category,
+                              String venue, LocalDateTime startAt, int seatLimit) {
+        this.title = title;
+        this.clubName = clubName;
+        this.category = category;
+        this.venue = venue;
+        this.startAt = startAt;
+        this.seatLimit = seatLimit;
+    }
+
+    public void publish()   { this.status = PUBLISHED; }
+    public void unpublish() { this.status = DRAFT; }
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
@@ -41,8 +60,9 @@ public class Event {
     public LocalDateTime getStartAt() { return startAt; }
     public int getSeatLimit() { return seatLimit; }
     public int getSeatsTaken() { return seatsTaken; }
+    public String getStatus() { return status; }
 
-    // Calculated values: not stored in the database
+    public boolean isPublished() { return PUBLISHED.equals(status); }
     public int getSeatsLeft() { return seatLimit - seatsTaken; }
     public boolean isFull() { return getSeatsLeft() <= 0; }
 }
