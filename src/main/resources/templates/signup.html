@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Sign up')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">Register for events and collect verified certificates.</p>
+
+        <form th:action="@{/signup}" th:object="${signupForm}" method="post" novalidate>
+
+            <div class="form-group">
+                <label for="fullName">Full name</label>
+                <input type="text" th:field="*{fullName}" placeholder="e.g. Yug Pancholi"
+                       th:classappend="${#fields.hasErrors('fullName')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Error</p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" th:field="*{email}" placeholder="you@college.edu"
+                       th:classappend="${#fields.hasErrors('email')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" th:field="*{password}" placeholder="At least 8 characters"
+                       th:classappend="${#fields.hasErrors('password')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" th:field="*{confirmPassword}"
+                       th:classappend="${#fields.hasErrors('confirmPassword')} ? 'input-error'">
+                <p class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Error</p>
+            </div>
+
+            <button type="submit" class="btn btn-full">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Log in</a></p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

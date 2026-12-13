@@ -38,8 +38,13 @@ public class EventController {
 
     // GET /events/5 → one event's details
     @GetMapping("/{id}")
-    public String showEvent(@PathVariable Long id, Model model) {
-        model.addAttribute("event", findEventOr404(id));
+    public String showEvent(@PathVariable Long id, Model model, java.security.Principal principal) {
+        Event event = findEventOr404(id);
+        // Visitors who aren't logged in can't see drafts
+        if (!event.isPublished() && principal == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
+        }
+        model.addAttribute("event", event);
         return "event-detail";
     }
 

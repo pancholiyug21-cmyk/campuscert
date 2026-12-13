@@ -263,3 +263,22 @@ button.btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
 .alert-warning a { color: #92400e; text-decoration: underline; }
 /* Outline style for <button> elements too */
 button.btn-outline { border: 2px solid var(--primary); }
+
+/* ========== Auth pages ========== */
+.auth-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    max-width: 440px;
+    margin: 60px auto;
+}
+.auth-card h1 { font-size: 1.8rem; margin-bottom: 4px; }
+.auth-subtitle { color: var(--muted); margin-bottom: 24px; }
+.auth-switch { text-align: center; margin-top: 20px; color: var(--muted); }
+
+.btn-full { width: 100%; text-align: center; }
+
+.alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+.nav-user { color: var(--text); font-weight: 500; }
