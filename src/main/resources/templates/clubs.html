@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Clubs')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header page-header-row">
+        <div>
+            <h1>Campus clubs</h1>
+            <p th:text="${clubs.size()} + ' active clubs'">0 clubs</p>
+        </div>
+        <div class="header-actions">
+            <th:block th:if="${currentUserName}">
+                <a th:href="@{/clubs/mine}" class="btn btn-outline">My clubs</a>
+                <a th:href="@{/clubs/new}" class="btn">+ Start a club</a>
+            </th:block>
+            <a th:href="@{/login}" class="btn btn-outline" th:unless="${currentUserName}">Log in to start a club</a>
+        </div>
+    </div>
+
+    <section class="grid">
+        <div class="card club-card" th:each="club : ${clubs}">
+            <div class="club-avatar" th:text="${#strings.substring(club.name, 0, 1)}">C</div>
+            <h3 th:text="${club.name}">Club name</h3>
+            <p th:if="${club.description}" th:text="${club.description}">Description</p>
+            <p class="muted-small" th:text="'Coordinator: ' + ${club.coordinator.fullName}">Coordinator</p>
+        </div>
+    </section>
+
+    <div class="empty-state" th:if="${clubs.isEmpty()}">
+        <p>No clubs yet. Be the first to start one!</p>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

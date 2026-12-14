@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Club approvals')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <h1>Club approvals</h1>
+        <p>Pending requests are shown first.</p>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error</div>
+
+    <div class="table-card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Club</th>
+                <th>Requested by</th>
+                <th>Requested on</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${clubs}">
+                <td>
+                    <strong th:text="${c.name}">Club</strong>
+                    <div class="muted-small" th:if="${c.description}"
+                         th:text="${#strings.abbreviate(c.description, 80)}">Description</div>
+                </td>
+                <td>
+                    <span th:text="${c.coordinator.fullName}">Name</span>
+                    <div class="muted-small" th:text="${c.coordinator.email}">email</div>
+                </td>
+                <td th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}">date</td>
+                <td>
+                    <span class="status status-pending" th:if="${c.pending}">Pending</span>
+                    <span class="status status-published" th:if="${c.approved}">Approved</span>
+                    <span class="status status-rejected" th:if="${c.rejected}">Rejected</span>
+                </td>
+                <td class="actions">
+                    <th:block th:if="${c.pending}">
+                        <form th:action="@{/admin/clubs/{id}/approve(id=${c.id})}" method="post" class="inline-form">
+                            <button type="submit" class="btn btn-small">Approve</button>
+                        </form>
+                        <form th:action="@{/admin/clubs/{id}/reject(id=${c.id})}" method="post" class="inline-form"
+                              onsubmit="return confirm('Reject this club request?');">
+                            <button type="submit" class="btn btn-small btn-danger">Reject</button>
+                        </form>
+                    </th:block>
+                    <span class="muted-small" th:unless="${c.pending}"
+                          th:text="'Reviewed ' + ${#temporals.format(c.reviewedAt, 'dd MMM')}">Reviewed</span>
+                </td>
+            </tr>
+            <tr th:if="${clubs.isEmpty()}">
+                <td colspan="5" class="empty">No club requests yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -24,7 +24,7 @@ public class SecurityConfig {
                                 "/events/*/unpublish", "/events/*/delete").hasRole("ADMIN")
 
                         // 2. PUBLIC: pages anyone can view
-                        .requestMatchers(HttpMethod.GET, "/", "/events", "/events/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/events", "/events/*", "/clubs").permitAll()
                         .requestMatchers("/signup", "/login", "/error", "/css/**").permitAll()
 
                         // 3. Everything else: must be logged in

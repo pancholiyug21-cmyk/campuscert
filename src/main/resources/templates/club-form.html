@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Start a club')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <a th:href="@{/clubs}" class="back-link">← Back to clubs</a>
+        <h1>Start a club</h1>
+        <p>An admin will review your request. Once approved, you'll be the club's coordinator.</p>
+    </div>
+
+    <form th:action="@{/clubs}" th:object="${clubForm}" method="post" class="form-card" novalidate>
+
+        <div class="form-group">
+            <label for="name">Club name</label>
+            <input type="text" th:field="*{name}" placeholder="e.g. Robotics Club"
+                   th:classappend="${#fields.hasErrors('name')} ? 'input-error'">
+            <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Error</p>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description <span class="muted-small">(optional)</span></label>
+            <textarea th:field="*{description}" rows="5"
+                      placeholder="What does your club do? Who should join?"
+                      th:classappend="${#fields.hasErrors('description')} ? 'input-error'"></textarea>
+            <p class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Error</p>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Send request</button>
+            <a th:href="@{/clubs}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
