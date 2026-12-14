@@ -3,12 +3,14 @@ package com.campuscert.campuscert.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
@@ -16,6 +18,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         // 1. ADMIN ONLY: event management (checked first)
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/events/manage", "/events/new", "/events/*/edit").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/events", "/events/*/publish",
                                 "/events/*/unpublish", "/events/*/delete").hasRole("ADMIN")

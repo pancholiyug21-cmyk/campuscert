@@ -302,3 +302,17 @@ button.btn-outline { border: 2px solid var(--primary); }
 .error-code { font-size: 5rem; font-weight: 800; color: var(--primary); line-height: 1; }
 .error-page h1 { font-size: 2rem; margin: 12px 0 8px; }
 .error-page p { color: var(--muted); max-width: 480px; margin: 0 auto 28px; }
+
+/* ========== Users page ========== */
+.status-admin { background: #ede9fe; color: #5b21b6; }
+.status-student { background: #e0f2fe; color: #075985; }
+
+.you-tag {
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+}

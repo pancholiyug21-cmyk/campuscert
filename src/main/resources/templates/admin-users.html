@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Manage users')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <h1>Manage users</h1>
+        <p th:text="${users.size()} + ' registered users. Role changes apply the next time the user logs in.'">Users</p>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error</div>
+
+    <div class="table-card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td>
+                    <span th:text="${u.fullName}">Name</span>
+                    <span class="you-tag" th:if="${u.email == currentEmail}">You</span>
+                </td>
+                <td th:text="${u.email}">email</td>
+                <td>
+                    <span class="status status-admin" th:if="${u.admin}">Admin</span>
+                    <span class="status status-student" th:unless="${u.admin}">Student</span>
+                </td>
+                <td th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}">date</td>
+                <td class="actions">
+                    <span class="muted-small" th:if="${u.email == currentEmail}">—</span>
+
+                    <th:block th:unless="${u.email == currentEmail}">
+                        <form th:action="@{/admin/users/{id}/make-admin(id=${u.id})}" method="post"
+                              class="inline-form" th:unless="${u.admin}">
+                            <button type="submit" class="btn btn-small">Make admin</button>
+                        </form>
+
+                        <form th:action="@{/admin/users/{id}/remove-admin(id=${u.id})}" method="post"
+                              class="inline-form" th:if="${u.admin}"
+                              onsubmit="return confirm('Remove admin rights from this user?');">
+                            <button type="submit" class="btn btn-small btn-danger">Remove admin</button>
+                        </form>
+                    </th:block>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
