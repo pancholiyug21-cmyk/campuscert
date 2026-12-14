@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Not found')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="error-page">
+        <div class="error-code">404</div>
+        <h1>Page not found</h1>
+        <p>The page or event you're looking for doesn't exist, or it may have been removed.</p>
+        <a th:href="@{/}" class="btn">Go home</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

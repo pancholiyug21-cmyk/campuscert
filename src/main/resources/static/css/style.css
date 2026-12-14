@@ -282,3 +282,23 @@ button.btn-outline { border: 2px solid var(--primary); }
 .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
 
 .nav-user { color: var(--text); font-weight: 500; }
+
+/* ========== Role badge ========== */
+.role-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ========== Error pages ========== */
+.error-page { text-align: center; padding: 100px 20px; }
+.error-code { font-size: 5rem; font-weight: 800; color: var(--primary); line-height: 1; }
+.error-page h1 { font-size: 2rem; margin: 12px 0 8px; }
+.error-page p { color: var(--muted); max-width: 480px; margin: 0 auto 28px; }

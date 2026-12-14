@@ -15,18 +15,22 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        // 1. Management pages: login required (checked FIRST)
-                        .requestMatchers("/events/manage", "/events/new", "/events/*/edit").authenticated()
-                        // 2. Public pages
-                        .requestMatchers("/", "/events", "/signup", "/login", "/error", "/css/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/events/*").permitAll()
-                        // 3. Everything else (POST create/publish/delete…): login required
+                        // 1. ADMIN ONLY: event management (checked first)
+                        .requestMatchers("/events/manage", "/events/new", "/events/*/edit").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/events", "/events/*/publish",
+                                "/events/*/unpublish", "/events/*/delete").hasRole("ADMIN")
+
+                        // 2. PUBLIC: pages anyone can view
+                        .requestMatchers(HttpMethod.GET, "/", "/events", "/events/*").permitAll()
+                        .requestMatchers("/signup", "/login", "/error", "/css/**").permitAll()
+
+                        // 3. Everything else: must be logged in
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/login")                 // our own login page
-                        .usernameParameter("email")          // the form field is called "email"
-                        .defaultSuccessUrl("/events", false) // where to go after login
+                        .loginPage("/login")
+                        .usernameParameter("email")
+                        .defaultSuccessUrl("/events", false)
                         .permitAll()
                 )
                 .logout(logout -> logout

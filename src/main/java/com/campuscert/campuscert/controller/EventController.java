@@ -38,10 +38,11 @@ public class EventController {
 
     // GET /events/5 → one event's details
     @GetMapping("/{id}")
-    public String showEvent(@PathVariable Long id, Model model, java.security.Principal principal) {
+    public String showEvent(@PathVariable Long id, Model model,
+                            jakarta.servlet.http.HttpServletRequest request) {
         Event event = findEventOr404(id);
-        // Visitors who aren't logged in can't see drafts
-        if (!event.isPublished() && principal == null) {
+        // Only admins can see drafts. Everyone else gets 404
+        if (!event.isPublished() && !request.isUserInRole("ADMIN")) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
         model.addAttribute("event", event);

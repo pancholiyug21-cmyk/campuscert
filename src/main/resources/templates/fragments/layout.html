@@ -19,8 +19,11 @@
         <a th:href="@{/events}">Events</a>
 
         <th:block th:if="${currentUserName}">
-            <a th:href="@{/events/manage}">Manage</a>
-            <span class="nav-user" th:text="'👋 ' + ${currentUserName}">User</span>
+            <a th:href="@{/events/manage}" th:if="${isAdmin}">Manage</a>
+            <span class="nav-user">
+                <span th:text="'👋 ' + ${currentUserName}">User</span>
+                <span class="role-badge" th:if="${isAdmin}">Admin</span>
+            </span>
             <form th:action="@{/logout}" method="post" class="inline-form">
                 <button type="submit" class="btn btn-small btn-outline">Log out</button>
             </form>
