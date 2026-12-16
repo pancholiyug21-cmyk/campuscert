@@ -10,7 +10,10 @@
 
     <div class="page-header page-header-row">
         <a th:href="@{/events}" class="back-link">← Back to events</a>
-        <a th:href="@{/events/{id}/edit(id=${event.id})}" class="btn btn-small btn-outline" th:if="${canEdit}">✏️ Edit event</a>
+        <div class="header-actions" th:if="${canEdit}">
+            <a th:href="@{/events/{id}/scan(id=${event.id})}" class="btn btn-small" th:if="${event.published}">📷 Scanner</a>
+            <a th:href="@{/events/{id}/edit(id=${event.id})}" class="btn btn-small btn-outline">✏️ Edit event</a>
+        </div>
     </div>
 
     <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>

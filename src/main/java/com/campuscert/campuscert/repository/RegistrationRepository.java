@@ -30,4 +30,17 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
            WHERE r.id = :id
            """)
     Optional<Registration> findByIdWithDetails(@Param("id") Long id);
+
+    // Find a pass by its full secret token (what the QR contains)
+    @Query("SELECT r FROM Registration r JOIN FETCH r.user JOIN FETCH r.event WHERE r.qrToken = :token")
+    Optional<Registration> findByQrTokenWithDetails(@Param("token") String token);
+
+    // Find a pass in ONE event by its 8-character short code (typed by hand)
+    @Query("""
+           SELECT r FROM Registration r JOIN FETCH r.user JOIN FETCH r.event
+           WHERE r.event.id = :eventId AND r.qrToken LIKE CONCAT(:prefix, '%')
+           """)
+    List<Registration> findByEventAndShortCode(@Param("eventId") Long eventId, @Param("prefix") String prefix);
+
+    long countByEventId(Long eventId);
 }

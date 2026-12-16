@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Scanner')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <a th:href="@{/events/manage}" class="back-link">← Back to manage events</a>
+        <h1>Check-in scanner</h1>
+        <p>
+            <strong th:text="${event.title}">Event</strong> ·
+            <span th:text="${#temporals.format(event.startAt, 'dd MMM yyyy, hh:mm a')}">date</span> ·
+            <span th:text="${event.venue}">venue</span>
+        </p>
+    </div>
+
+    <!-- data-* attributes pass values from the server to JavaScript -->
+    <div id="scanner-app" class="scanner-layout"
+         th:data-scan-url="@{/events/{id}/scan(id=${event.id})}"
+         th:data-csrf-header="${_csrf.headerName}"
+         th:data-csrf-token="${_csrf.token}">
+
+        <div class="scanner-camera">
+            <div id="reader" class="reader"></div>
+
+            <form id="manual-form" class="manual-form">
+                <label for="manual-code">No camera? Type the 8-character code under the QR:</label>
+                <div class="manual-row">
+                    <input id="manual-code" maxlength="64" placeholder="e.g. 49D78F86" autocomplete="off">
+                    <button type="submit" class="btn">Check in</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="scanner-side">
+            <div id="result" class="scan-result scan-idle">
+                <div class="scan-icon">📷</div>
+                <div class="scan-title">Ready to scan</div>
+                <div class="scan-message">Point the camera at a pass.</div>
+            </div>
+
+            <div class="scan-stats">
+                <span id="checked-in" th:text="${checkedIn}">0</span> /
+                <span id="registered" th:text="${registered}">0</span>
+                <small>checked in</small>
+            </div>
+
+            <h3>Recent check-ins</h3>
+            <ul id="recent" class="recent-list">
+                <li th:each="a : ${recent}">
+                    <span th:text="${a.registration.user.fullName}">Name</span>
+                    <span class="muted-small" th:text="${#temporals.format(a.scannedAt, 'hh:mm a')}">time</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<!-- QR scanning library (loaded from a CDN) + our own script -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script th:src="@{/js/scanner.js}"></script>
+</body>
+</html>

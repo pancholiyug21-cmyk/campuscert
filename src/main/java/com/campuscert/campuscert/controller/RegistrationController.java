@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.campuscert.campuscert.repository.AttendanceRepository;
 
 @Controller
 public class RegistrationController {
@@ -21,15 +22,18 @@ public class RegistrationController {
     private final RegistrationRepository registrationRepository;
     private final QrCodeService qrCodeService;
     private final EventAccessService access;
+    private final AttendanceRepository attendanceRepository;
 
     public RegistrationController(RegistrationService registrationService,
                                   RegistrationRepository registrationRepository,
                                   QrCodeService qrCodeService,
-                                  EventAccessService access) {
+                                  EventAccessService access,
+                                  AttendanceRepository attendanceRepository) {
         this.registrationService = registrationService;
         this.registrationRepository = registrationRepository;
         this.qrCodeService = qrCodeService;
         this.access = access;
+        this.attendanceRepository = attendanceRepository;
     }
 
     // POST /events/5/register
@@ -69,7 +73,10 @@ public class RegistrationController {
     // GET /registrations/7 → the pass page
     @GetMapping("/registrations/{id}")
     public String showPass(@PathVariable Long id, Model model, Authentication auth) {
-        model.addAttribute("registration", findOwnRegistration(id, auth));
+        var registration = findOwnRegistration(id, auth);
+        model.addAttribute("registration", registration);
+        attendanceRepository.findByRegistrationId(registration.getId())
+                .ifPresent(a -> model.addAttribute("attendance", a));
         return "registration-pass";
     }
 

@@ -20,6 +20,8 @@
         <div class="ticket-body">
             <img class="ticket-qr" th:src="@{/registrations/{id}/qr.png(id=${registration.id})}" alt="Your QR code">
             <p class="ticket-code" th:text="${registration.shortCode}">CODE</p>
+            <p class="checked-in-badge" th:if="${attendance}"
+               th:text="'✅ Checked in at ' + ${#temporals.format(attendance.scannedAt, 'hh:mm a')}">Checked in</p>
 
             <div class="ticket-info">
                 <div>

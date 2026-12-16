@@ -403,3 +403,73 @@ button.btn-outline { border: 2px solid var(--primary); }
     body { background: #fff; }
     .ticket { box-shadow: none; border: 1px solid #000; margin-top: 0; }
 }
+/* ========== Scanner ========== */
+.scanner-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin-bottom: 60px;
+}
+.scanner-camera, .scanner-side {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+.reader {
+    width: 100%;
+    min-height: 260px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.manual-form { margin-top: 16px; }
+.manual-form label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+.manual-row { display: flex; gap: 10px; }
+.manual-row input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.scan-result {
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: background 0.2s;
+}
+.scan-icon { font-size: 2.4rem; }
+.scan-title { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+.scan-message { margin-top: 4px; }
+.scan-idle    { background: #f1f5f9; color: var(--muted); }
+.scan-ok      { background: #dcfce7; color: #166534; }
+.scan-already { background: #fef3c7; color: #92400e; }
+.scan-error   { background: #fee2e2; color: #991b1b; }
+
+.scan-stats { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 16px; }
+.scan-stats small { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+.recent-list { list-style: none; max-height: 260px; overflow-y: auto; }
+.recent-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.checked-in-badge { color: #166534; font-weight: 700; margin: -10px 0 16px; }
+
+@media (max-width: 800px) {
+    .scanner-layout { grid-template-columns: 1fr; }
+}

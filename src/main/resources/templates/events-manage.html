@@ -42,6 +42,7 @@
                     <span class="status status-draft" th:unless="${e.published}">Draft</span>
                 </td>
                 <td class="actions">
+                    <a th:href="@{/events/{id}/scan(id=${e.id})}" class="btn btn-small" th:if="${e.published}">📷 Scan</a>
                     <a th:href="@{/events/{id}/edit(id=${e.id})}" class="btn btn-small btn-outline">Edit</a>
 
                     <form th:action="@{/events/{id}/publish(id=${e.id})}" method="post"

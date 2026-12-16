@@ -9,6 +9,7 @@ import com.campuscert.campuscert.repository.UserRepository;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.campuscert.campuscert.repository.AttendanceRepository;
 
 import java.security.SecureRandom;
 import java.util.HexFormat;
@@ -21,13 +22,16 @@ public class RegistrationService {
     private final RegistrationRepository registrationRepository;
     private final EventRepository eventRepository;
     private final UserRepository userRepository;
+    private final AttendanceRepository attendanceRepository;
 
     public RegistrationService(RegistrationRepository registrationRepository,
                                EventRepository eventRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               AttendanceRepository attendanceRepository) {
         this.registrationRepository = registrationRepository;
         this.eventRepository = eventRepository;
         this.userRepository = userRepository;
+        this.attendanceRepository = attendanceRepository;
     }
 
     @Transactional
@@ -67,6 +71,9 @@ public class RegistrationService {
 
         if (event.hasStarted()) {
             throw new IllegalStateException("You can't cancel after the event has started.");
+        }
+        if (attendanceRepository.existsByRegistrationId(registration.getId())) {
+            throw new IllegalStateException("You've already checked in, so this registration can't be cancelled.");
         }
 
         registrationRepository.delete(registration);
