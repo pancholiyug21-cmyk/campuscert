@@ -15,7 +15,12 @@ public class Event {
     private Long id;
 
     private String title;
-    private String clubName;
+
+    // Many events → one club
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "club_id")
+    private Club club;
+
     private String category;
     private String venue;
     private LocalDateTime startAt;
@@ -25,11 +30,10 @@ public class Event {
 
     protected Event() {}
 
-    // New events always start as drafts
-    public Event(String title, String clubName, String category,
+    public Event(String title, Club club, String category,
                  String venue, LocalDateTime startAt, int seatLimit) {
         this.title = title;
-        this.clubName = clubName;
+        this.club = club;
         this.category = category;
         this.venue = venue;
         this.startAt = startAt;
@@ -38,11 +42,10 @@ public class Event {
         this.status = DRAFT;
     }
 
-    // Used by the edit form
-    public void updateDetails(String title, String clubName, String category,
+    public void updateDetails(String title, Club club, String category,
                               String venue, LocalDateTime startAt, int seatLimit) {
         this.title = title;
-        this.clubName = clubName;
+        this.club = club;
         this.category = category;
         this.venue = venue;
         this.startAt = startAt;
@@ -54,13 +57,16 @@ public class Event {
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
-    public String getClubName() { return clubName; }
+    public Club getClub() { return club; }
     public String getCategory() { return category; }
     public String getVenue() { return venue; }
     public LocalDateTime getStartAt() { return startAt; }
     public int getSeatLimit() { return seatLimit; }
     public int getSeatsTaken() { return seatsTaken; }
     public String getStatus() { return status; }
+
+    // Keeps old templates working: ${event.clubName} still works
+    public String getClubName() { return club.getName(); }
 
     public boolean isPublished() { return PUBLISHED.equals(status); }
     public int getSeatsLeft() { return seatLimit - seatsTaken; }

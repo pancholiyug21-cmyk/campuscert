@@ -19,9 +19,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // 1. ADMIN ONLY: event management (checked first)
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/events/manage", "/events/new", "/events/*/edit").hasRole("ADMIN")
+                        .requestMatchers("/events/manage", "/events/new", "/events/*/edit").authenticated()
                         .requestMatchers(HttpMethod.POST, "/events", "/events/*/publish",
-                                "/events/*/unpublish", "/events/*/delete").hasRole("ADMIN")
+                                "/events/*/unpublish", "/events/*/delete").authenticated()
 
                         // 2. PUBLIC: pages anyone can view
                         .requestMatchers(HttpMethod.GET, "/", "/events", "/events/*", "/clubs").permitAll()

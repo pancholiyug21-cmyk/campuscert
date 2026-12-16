@@ -20,7 +20,7 @@
         <a th:href="@{/clubs}">Clubs</a>
 
         <th:block th:if="${currentUserName}">
-            <a th:href="@{/events/manage}" th:if="${isAdmin}">Manage</a>
+            <a th:href="@{/events/manage}" th:if="${canManageEvents}">Manage</a>
             <a th:href="@{/admin/users}" th:if="${isAdmin}">Users</a>
             <a th:href="@{/admin/clubs}" th:if="${isAdmin}">Approvals</a>
             <span class="nav-user">

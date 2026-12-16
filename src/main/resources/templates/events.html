@@ -13,7 +13,7 @@
             <h1>Upcoming events</h1>
             <p th:text="${events.size()} + ' events open for registration'">0 events</p>
         </div>
-        <a th:href="@{/events/manage}" class="btn btn-outline" th:if="${isAdmin}">⚙️ Manage events</a>
+        <a th:href="@{/events/manage}" class="btn btn-outline" th:if="${canManageEvents}">⚙️ Manage events</a>
     </div>
 
     <section class="grid">

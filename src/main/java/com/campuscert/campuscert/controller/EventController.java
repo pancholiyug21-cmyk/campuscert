@@ -1,10 +1,14 @@
 package com.campuscert.campuscert.controller;
 
 import com.campuscert.campuscert.dto.EventForm;
+import com.campuscert.campuscert.model.Club;
 import com.campuscert.campuscert.model.Event;
 import com.campuscert.campuscert.repository.EventRepository;
+import com.campuscert.campuscert.service.EventAccessService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,63 +26,73 @@ public class EventController {
             List.of("Workshop", "Seminar", "Competition", "Activity", "Cultural", "Sports");
 
     private final EventRepository eventRepository;
+    private final EventAccessService access;
 
-    public EventController(EventRepository eventRepository) {
+    public EventController(EventRepository eventRepository, EventAccessService access) {
         this.eventRepository = eventRepository;
+        this.access = access;
     }
 
-    // ---------- Public pages ----------
+    // ---------- Public ----------
 
-    // GET /events → only PUBLISHED events (what students see)
     @GetMapping
     public String listEvents(Model model) {
-        model.addAttribute("events", eventRepository.findByStatusOrderByStartAtAsc(Event.PUBLISHED));
+        model.addAttribute("events", eventRepository.findByStatusWithClub(Event.PUBLISHED));
         return "events";
     }
 
-    // GET /events/5 → one event's details
     @GetMapping("/{id}")
-    public String showEvent(@PathVariable Long id, Model model,
-                            jakarta.servlet.http.HttpServletRequest request) {
+    public String showEvent(@PathVariable Long id, Model model, Authentication auth) {
         Event event = findEventOr404(id);
-        // Only admins can see drafts. Everyone else gets 404
-        if (!event.isPublished() && !request.isUserInRole("ADMIN")) {
+        boolean canEdit = access.canManage(auth, event);
+        // Drafts: only people who can manage the event may see them
+        if (!event.isPublished() && !canEdit) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
         model.addAttribute("event", event);
+        model.addAttribute("canEdit", canEdit);
         return "event-detail";
     }
 
-    // ---------- Management pages ----------
+    // ---------- Management (admins + coordinators) ----------
 
-    // GET /events/manage → ALL events (drafts too) with action buttons
     @GetMapping("/manage")
-    public String manageEvents(Model model) {
-        model.addAttribute("events", eventRepository.findAllByOrderByStartAtAsc());
+    public String manageEvents(Model model, Authentication auth) {
+        if (!access.canManageAnyEvents(auth)) {
+            throw new AccessDeniedException("You need an approved club to manage events.");
+        }
+        List<Event> events = access.isAdmin(auth)
+                ? eventRepository.findAllWithClub()
+                : eventRepository.findAllForCoordinator(auth.getName());
+        model.addAttribute("events", events);
         return "events-manage";
     }
 
-    // GET /events/new → empty form
     @GetMapping("/new")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(Model model, Authentication auth) {
+        List<Club> clubs = requireManageableClubs(auth);
         model.addAttribute("eventForm", new EventForm());
-        model.addAttribute("categories", CATEGORIES);
+        addFormOptions(model, clubs, null);
         return "event-form";
     }
 
-    // POST /events → create (as draft)
     @PostMapping
     public String createEvent(@Valid @ModelAttribute("eventForm") EventForm form,
                               BindingResult result,
                               Model model,
+                              Authentication auth,
                               RedirectAttributes redirectAttributes) {
+        List<Club> clubs = requireManageableClubs(auth);
+        Club club = findAllowedClub(clubs, form.getClubId());
+        if (form.getClubId() != null && club == null) {
+            result.rejectValue("clubId", "notAllowed", "You can't create events for this club");
+        }
         if (result.hasErrors()) {
-            model.addAttribute("categories", CATEGORIES);
+            addFormOptions(model, clubs, null);
             return "event-form";
         }
 
-        Event event = new Event(
-                form.getTitle().trim(), form.getClubName().trim(), form.getCategory(),
+        Event event = new Event(form.getTitle().trim(), club, form.getCategory(),
                 form.getVenue().trim(), form.getStartAt(), form.getSeatLimit());
         Event saved = eventRepository.save(event);
 
@@ -87,39 +101,40 @@ public class EventController {
         return "redirect:/events/" + saved.getId();
     }
 
-    // GET /events/5/edit → form pre-filled with the event's current values
     @GetMapping("/{id}/edit")
-    public String showEditForm(@PathVariable Long id, Model model) {
+    public String showEditForm(@PathVariable Long id, Model model, Authentication auth) {
         Event event = findEventOr404(id);
+        access.requireCanManage(auth, event);
         model.addAttribute("eventForm", EventForm.fromEvent(event));
-        model.addAttribute("eventId", id);
-        model.addAttribute("categories", CATEGORIES);
+        addFormOptions(model, access.manageableClubs(auth), id);
         return "event-form";
     }
 
-    // POST /events/5/edit → save changes
     @PostMapping("/{id}/edit")
     public String updateEvent(@PathVariable Long id,
                               @Valid @ModelAttribute("eventForm") EventForm form,
                               BindingResult result,
                               Model model,
+                              Authentication auth,
                               RedirectAttributes redirectAttributes) {
         Event event = findEventOr404(id);
+        access.requireCanManage(auth, event);
 
-        // Extra rule: can't reduce seats below what's already taken
+        List<Club> clubs = access.manageableClubs(auth);
+        Club club = findAllowedClub(clubs, form.getClubId());
+        if (form.getClubId() != null && club == null) {
+            result.rejectValue("clubId", "notAllowed", "You can't move events to this club");
+        }
         if (form.getSeatLimit() != null && form.getSeatLimit() < event.getSeatsTaken()) {
             result.rejectValue("seatLimit", "seatLimit.tooSmall",
                     "Can't be lower than seats already taken (" + event.getSeatsTaken() + ")");
         }
-
         if (result.hasErrors()) {
-            model.addAttribute("eventId", id);
-            model.addAttribute("categories", CATEGORIES);
+            addFormOptions(model, clubs, id);
             return "event-form";
         }
 
-        event.updateDetails(
-                form.getTitle().trim(), form.getClubName().trim(), form.getCategory(),
+        event.updateDetails(form.getTitle().trim(), club, form.getCategory(),
                 form.getVenue().trim(), form.getStartAt(), form.getSeatLimit());
         eventRepository.save(event);
 
@@ -127,39 +142,61 @@ public class EventController {
         return "redirect:/events/" + id;
     }
 
-    // POST /events/5/publish
     @PostMapping("/{id}/publish")
-    public String publishEvent(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String publishEvent(@PathVariable Long id, Authentication auth, RedirectAttributes redirectAttributes) {
         Event event = findEventOr404(id);
+        access.requireCanManage(auth, event);
         event.publish();
         eventRepository.save(event);
         redirectAttributes.addFlashAttribute("successMessage", "\"" + event.getTitle() + "\" is now published.");
         return "redirect:/events/manage";
     }
 
-    // POST /events/5/unpublish
     @PostMapping("/{id}/unpublish")
-    public String unpublishEvent(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String unpublishEvent(@PathVariable Long id, Authentication auth, RedirectAttributes redirectAttributes) {
         Event event = findEventOr404(id);
+        access.requireCanManage(auth, event);
         event.unpublish();
         eventRepository.save(event);
         redirectAttributes.addFlashAttribute("successMessage", "\"" + event.getTitle() + "\" moved back to draft.");
         return "redirect:/events/manage";
     }
 
-    // POST /events/5/delete
     @PostMapping("/{id}/delete")
-    public String deleteEvent(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public String deleteEvent(@PathVariable Long id, Authentication auth, RedirectAttributes redirectAttributes) {
         Event event = findEventOr404(id);
+        access.requireCanManage(auth, event);
         eventRepository.delete(event);
         redirectAttributes.addFlashAttribute("successMessage", "\"" + event.getTitle() + "\" was deleted.");
         return "redirect:/events/manage";
     }
 
-    // ---------- Helper ----------
+    // ---------- Helpers ----------
 
     private Event findEventOr404(Long id) {
-        return eventRepository.findById(id)
+        return eventRepository.findByIdWithClub(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found"));
+    }
+
+    private List<Club> requireManageableClubs(Authentication auth) {
+        List<Club> clubs = access.manageableClubs(auth);
+        if (clubs.isEmpty()) {
+            throw new AccessDeniedException("You need an approved club to create events.");
+        }
+        return clubs;
+    }
+
+    // The chosen club must be one this user is allowed to use
+    private Club findAllowedClub(List<Club> clubs, Long clubId) {
+        if (clubId == null) return null;
+        return clubs.stream().filter(c -> c.getId().equals(clubId)).findFirst().orElse(null);
+    }
+
+    private void addFormOptions(Model model, List<Club> clubs, Long eventId) {
+        model.addAttribute("clubs", clubs);
+        model.addAttribute("categories", CATEGORIES);
+        if (eventId != null) {
+            model.addAttribute("eventId", eventId);
+        }
     }
 }

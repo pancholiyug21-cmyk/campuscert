@@ -24,13 +24,15 @@
             <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Error</p>
         </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                <label for="clubName">Club name</label>
-                <input type="text" th:field="*{clubName}" placeholder="e.g. Coding Club"
-                       th:classappend="${#fields.hasErrors('clubName')} ? 'input-error'">
-                <p class="error" th:if="${#fields.hasErrors('clubName')}" th:errors="*{clubName}">Error</p>
-            </div>
+        <div class="form-group">
+            <label for="clubId">Club</label>
+            <select th:field="*{clubId}"
+                    th:classappend="${#fields.hasErrors('clubId')} ? 'input-error'">
+                <option value="">-- Choose a club --</option>
+                <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}">Club</option>
+            </select>
+            <p class="error" th:if="${#fields.hasErrors('clubId')}" th:errors="*{clubId}">Error</p>
+        </div>
 
             <div class="form-group">
                 <label for="category">Category</label>

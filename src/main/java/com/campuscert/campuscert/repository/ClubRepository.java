@@ -24,4 +24,12 @@ public interface ClubRepository extends JpaRepository<Club, Long> {
     List<Club> findByCoordinatorEmailOrderByCreatedAtDesc(String email);
 
     boolean existsByNameIgnoreCase(String name);
+    // Approved clubs (for the admin's dropdown)
+    List<Club> findByStatusOrderByName(String status);
+
+    // Approved clubs this user coordinates (for a coordinator's dropdown)
+    List<Club> findByStatusAndCoordinatorEmailOrderByName(String status, String email);
+
+    // Does this user coordinate at least one approved club?
+    boolean existsByStatusAndCoordinatorEmail(String status, String email);
 }

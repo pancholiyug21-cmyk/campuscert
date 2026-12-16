@@ -1,5 +1,6 @@
 package com.campuscert.campuscert.dto;
 
+import com.campuscert.campuscert.model.Event;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -11,9 +12,8 @@ public class EventForm {
     @Size(max = 200, message = "Title must be at most 200 characters")
     private String title;
 
-    @NotBlank(message = "Club name is required")
-    @Size(max = 120, message = "Club name must be at most 120 characters")
-    private String clubName;
+    @NotNull(message = "Please choose a club")
+    private Long clubId;
 
     @NotBlank(message = "Please choose a category")
     private String category;
@@ -32,11 +32,22 @@ public class EventForm {
     @Max(value = 5000, message = "At most 5000 seats")
     private Integer seatLimit;
 
+    public static EventForm fromEvent(Event event) {
+        EventForm form = new EventForm();
+        form.setTitle(event.getTitle());
+        form.setClubId(event.getClub().getId());
+        form.setCategory(event.getCategory());
+        form.setVenue(event.getVenue());
+        form.setStartAt(event.getStartAt());
+        form.setSeatLimit(event.getSeatLimit());
+        return form;
+    }
+
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
 
-    public String getClubName() { return clubName; }
-    public void setClubName(String clubName) { this.clubName = clubName; }
+    public Long getClubId() { return clubId; }
+    public void setClubId(Long clubId) { this.clubId = clubId; }
 
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
@@ -49,16 +60,4 @@ public class EventForm {
 
     public Integer getSeatLimit() { return seatLimit; }
     public void setSeatLimit(Integer seatLimit) { this.seatLimit = seatLimit; }
-
-    // Fill a form with an existing event's values (for the edit page)
-    public static EventForm fromEvent(com.campuscert.campuscert.model.Event event) {
-        EventForm form = new EventForm();
-        form.setTitle(event.getTitle());
-        form.setClubName(event.getClubName());
-        form.setCategory(event.getCategory());
-        form.setVenue(event.getVenue());
-        form.setStartAt(event.getStartAt());
-        form.setSeatLimit(event.getSeatLimit());
-        return form;
-    }
 }
