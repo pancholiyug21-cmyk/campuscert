@@ -473,3 +473,16 @@ button.btn-outline { border: 2px solid var(--primary); }
 @media (max-width: 800px) {
     .scanner-layout { grid-template-columns: 1fr; }
 }
+/* ========== Certificates ========== */
+.btn-success { background: #16a34a; }
+.btn-success:hover { background: #15803d; }
+
+.cert-box {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius);
+    background: #f5f3ff;
+}
+.cert-box h3 { margin-bottom: 6px; }
+.cert-box p { color: var(--muted); margin-bottom: 14px; }

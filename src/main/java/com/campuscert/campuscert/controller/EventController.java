@@ -18,6 +18,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import com.campuscert.campuscert.repository.RegistrationRepository;
+import com.campuscert.campuscert.repository.AttendanceRepository;
+import com.campuscert.campuscert.repository.CertificateRepository;
 
 @Controller
 @RequestMapping("/events")
@@ -29,12 +31,18 @@ public class EventController {
     private final EventRepository eventRepository;
     private final EventAccessService access;
     private final RegistrationRepository registrationRepository;
+    private final AttendanceRepository attendanceRepository;
+    private final CertificateRepository certificateRepository;
 
     public EventController(EventRepository eventRepository, EventAccessService access,
-                           RegistrationRepository registrationRepository) {
+                           RegistrationRepository registrationRepository,
+                           AttendanceRepository attendanceRepository,
+                           CertificateRepository certificateRepository) {
         this.eventRepository = eventRepository;
         this.access = access;
         this.registrationRepository = registrationRepository;
+        this.attendanceRepository = attendanceRepository;
+        this.certificateRepository = certificateRepository;
     }
 
     // ---------- Public ----------
@@ -55,10 +63,19 @@ public class EventController {
         model.addAttribute("event", event);
         model.addAttribute("canEdit", canEdit);
 
-        // Is the logged-in user already registered?
+        // Student: am I registered? do I have a certificate?
         if (access.isLoggedIn(auth)) {
-            registrationRepository.findByEventIdAndUserEmail(id, auth.getName())
-                    .ifPresent(r -> model.addAttribute("myRegistration", r));
+            registrationRepository.findByEventIdAndUserEmail(id, auth.getName()).ifPresent(r -> {
+                model.addAttribute("myRegistration", r);
+                certificateRepository.findByRegistrationId(r.getId())
+                        .ifPresent(c -> model.addAttribute("myCertificate", c));
+            });
+        }
+
+        // Coordinator/admin: numbers for the certificates box
+        if (canEdit) {
+            model.addAttribute("checkedInCount", attendanceRepository.countByRegistrationEventId(id));
+            model.addAttribute("certificateCount", certificateRepository.countByRegistrationEventId(id));
         }
         return "event-detail";
     }
@@ -175,6 +192,13 @@ public class EventController {
     public String deleteEvent(@PathVariable Long id, Authentication auth, RedirectAttributes redirectAttributes) {
         Event event = findEventOr404(id);
         access.requireCanManage(auth, event);
+
+        if (certificateRepository.existsByRegistrationEventId(id)) {
+            redirectAttributes.addFlashAttribute("errorMessage",
+                    "\"" + event.getTitle() + "\" has issued certificates, so it can't be deleted. Unpublish it instead.");
+            return "redirect:/events/manage";
+        }
+
         eventRepository.delete(event);
         redirectAttributes.addFlashAttribute("successMessage", "\"" + event.getTitle() + "\" was deleted.");
         return "redirect:/events/manage";

@@ -43,4 +43,13 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     List<Registration> findByEventAndShortCode(@Param("eventId") Long eventId, @Param("prefix") String prefix);
 
     long countByEventId(Long eventId);
+    // Registrations that CHECKED IN but don't have a certificate yet
+    @Query("""
+           SELECT r FROM Registration r
+           JOIN FETCH r.user JOIN FETCH r.event e JOIN FETCH e.club
+           WHERE e.id = :eventId
+             AND EXISTS     (SELECT a FROM Attendance a  WHERE a.registration = r)
+             AND NOT EXISTS (SELECT c FROM Certificate c WHERE c.registration = r)
+           """)
+    List<Registration> findAttendedWithoutCertificate(@Param("eventId") Long eventId);
 }
