@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import com.campuscert.campuscert.repository.RegistrationRepository;
 
 @Controller
 @RequestMapping("/events")
@@ -27,10 +28,13 @@ public class EventController {
 
     private final EventRepository eventRepository;
     private final EventAccessService access;
+    private final RegistrationRepository registrationRepository;
 
-    public EventController(EventRepository eventRepository, EventAccessService access) {
+    public EventController(EventRepository eventRepository, EventAccessService access,
+                           RegistrationRepository registrationRepository) {
         this.eventRepository = eventRepository;
         this.access = access;
+        this.registrationRepository = registrationRepository;
     }
 
     // ---------- Public ----------
@@ -45,12 +49,17 @@ public class EventController {
     public String showEvent(@PathVariable Long id, Model model, Authentication auth) {
         Event event = findEventOr404(id);
         boolean canEdit = access.canManage(auth, event);
-        // Drafts: only people who can manage the event may see them
         if (!event.isPublished() && !canEdit) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event not found");
         }
         model.addAttribute("event", event);
         model.addAttribute("canEdit", canEdit);
+
+        // Is the logged-in user already registered?
+        if (access.isLoggedIn(auth)) {
+            registrationRepository.findByEventIdAndUserEmail(id, auth.getName())
+                    .ifPresent(r -> model.addAttribute("myRegistration", r));
+        }
         return "event-detail";
     }
 

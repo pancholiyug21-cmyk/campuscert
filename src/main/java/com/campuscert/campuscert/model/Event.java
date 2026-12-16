@@ -55,6 +55,23 @@ public class Event {
     public void publish()   { this.status = PUBLISHED; }
     public void unpublish() { this.status = DRAFT; }
 
+    public boolean hasStarted() {
+        return startAt.isBefore(LocalDateTime.now());
+    }
+
+    public void takeSeat() {
+        if (isFull()) {
+            throw new IllegalStateException("Sorry, this event is full.");
+        }
+        this.seatsTaken++;
+    }
+
+    public void releaseSeat() {
+        if (seatsTaken > 0) {
+            this.seatsTaken--;
+        }
+    }
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public Club getClub() { return club; }

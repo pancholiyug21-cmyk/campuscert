@@ -19,7 +19,9 @@
         <a th:href="@{/events}">Events</a>
         <a th:href="@{/clubs}">Clubs</a>
 
+        <!-- Logged in -->
         <th:block th:if="${currentUserName}">
+            <a th:href="@{/registrations}">My passes</a>
             <a th:href="@{/events/manage}" th:if="${canManageEvents}">Manage</a>
             <a th:href="@{/admin/users}" th:if="${isAdmin}">Users</a>
             <a th:href="@{/admin/clubs}" th:if="${isAdmin}">Approvals</a>
@@ -32,6 +34,7 @@
             </form>
         </th:block>
 
+        <!-- Logged out -->
         <th:block th:unless="${currentUserName}">
             <a th:href="@{/login}">Log in</a>
             <a th:href="@{/signup}" class="btn btn-small">Sign up</a>

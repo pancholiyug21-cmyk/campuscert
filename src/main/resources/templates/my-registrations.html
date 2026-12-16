@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My passes')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <h1>My passes</h1>
+        <p>Events you've registered for. Open a pass to show its QR code at the entrance.</p>
+    </div>
+
+    <section class="grid">
+        <div class="card event-card" th:each="r : ${registrations}">
+            <span class="badge" th:text="${r.event.category}">Category</span>
+            <h3 th:text="${r.event.title}">Event</h3>
+            <p class="club" th:text="'by ' + ${r.event.clubName}">by Club</p>
+            <ul class="event-meta">
+                <li>📅 <span th:text="${#temporals.format(r.event.startAt, 'dd MMM yyyy, hh:mm a')}">date</span></li>
+                <li>📍 <span th:text="${r.event.venue}">venue</span></li>
+            </ul>
+            <a th:href="@{/registrations/{id}(id=${r.id})}" class="btn">🎟️ Show pass</a>
+        </div>
+    </section>
+
+    <div class="empty-state" th:if="${registrations.isEmpty()}">
+        <p>You haven't registered for any events yet.</p>
+        <a th:href="@{/events}" class="btn">Browse events</a>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

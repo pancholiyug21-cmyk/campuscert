@@ -30,8 +30,8 @@
                 <li>🎟️ <span th:text="${event.seatsLeft} + ' of ' + ${event.seatLimit} + ' seats left'">seats</span></li>
             </ul>
 
-            <a href="#" class="btn" th:unless="${event.full}">Register</a>
-            <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
+            <a th:href="@{/events/{id}(id=${event.id})}" class="btn" th:unless="${event.full}">View &amp; register</a>
+            <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-disabled" th:if="${event.full}">Event full</a>
         </div>
     </section>
 

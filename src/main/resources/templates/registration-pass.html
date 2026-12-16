@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Event pass')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="alert alert-success no-print" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+
+    <div class="ticket">
+        <div class="ticket-header">
+            <span class="ticket-label">🎟️ EVENT PASS</span>
+            <h1 th:text="${registration.event.title}">Event title</h1>
+            <p th:text="'by ' + ${registration.event.clubName}">by Club</p>
+        </div>
+
+        <div class="ticket-body">
+            <img class="ticket-qr" th:src="@{/registrations/{id}/qr.png(id=${registration.id})}" alt="Your QR code">
+            <p class="ticket-code" th:text="${registration.shortCode}">CODE</p>
+
+            <div class="ticket-info">
+                <div>
+                    <span class="detail-label">Attendee</span>
+                    <strong th:text="${registration.user.fullName}">Name</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Date &amp; time</span>
+                    <strong th:text="${#temporals.format(registration.event.startAt, 'dd MMM yyyy, hh:mm a')}">date</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Venue</span>
+                    <strong th:text="${registration.event.venue}">venue</strong>
+                </div>
+            </div>
+        </div>
+
+        <p class="ticket-note">Show this QR code at the entrance. Don't share it: it's linked to your account.</p>
+    </div>
+
+    <div class="ticket-actions no-print">
+        <button type="button" class="btn" onclick="window.print()">🖨️ Print pass</button>
+        <a th:href="@{/registrations}" class="btn btn-outline">My passes</a>
+        <a th:href="@{/events/{id}(id=${registration.event.id})}" class="btn btn-outline">View event</a>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -14,6 +14,7 @@
     </div>
 
     <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error</div>
     <div class="alert alert-warning" th:unless="${event.published}">
         📝 This event is a <strong>draft</strong>. Students can't see it yet.
         Publish it from <a th:href="@{/events/manage}">Manage events</a>.
@@ -39,8 +40,31 @@
             </div>
         </div>
 
-        <a href="#" class="btn" th:unless="${event.full}">Register for this event</a>
-        <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
+        <div class="register-box">
+            <!-- Already registered -->
+            <th:block th:if="${myRegistration}">
+                <p class="registered-msg">✅ You're registered for this event.</p>
+                <div class="form-actions">
+                    <a th:href="@{/registrations/{id}(id=${myRegistration.id})}" class="btn">🎟️ View my pass</a>
+                    <form th:action="@{/events/{id}/cancel(id=${event.id})}" method="post" class="inline-form"
+                          onsubmit="return confirm('Cancel your registration? Your seat will be given to someone else.');">
+                        <button type="submit" class="btn btn-outline">Cancel registration</button>
+                    </form>
+                </div>
+            </th:block>
+
+            <!-- Not registered -->
+            <th:block th:unless="${myRegistration}">
+                <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
+                <th:block th:unless="${event.full}">
+                    <form th:action="@{/events/{id}/register(id=${event.id})}" method="post"
+                          class="inline-form" th:if="${currentUserName}">
+                        <button type="submit" class="btn">Register for this event</button>
+                    </form>
+                    <a th:href="@{/login}" class="btn" th:unless="${currentUserName}">Log in to register</a>
+                </th:block>
+            </th:block>
+        </div>
     </div>
 
 </main>
