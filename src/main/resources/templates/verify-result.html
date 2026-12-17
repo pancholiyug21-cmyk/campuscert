@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Certificate verification')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="verify-wrap">
+        <a th:href="@{/verify}" class="back-link">← Verify another certificate</a>
+
+        <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}">Success</div>
+        <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error</div>
+
+        <!-- ❌ NOT FOUND -->
+        <div class="verify-result verify-notfound" th:unless="${certificate}">
+            <div class="verify-icon">❌</div>
+            <h1>Certificate not found</h1>
+            <p>No certificate with the ID <strong th:text="${code}">CODE</strong> was issued by CampusCert.</p>
+            <p class="muted-small">Check the ID for typing mistakes. If it's correct, this certificate is not genuine.</p>
+        </div>
+
+        <th:block th:if="${certificate}">
+
+            <!-- ⚠️ REVOKED -->
+            <div class="verify-result verify-revoked" th:if="${certificate.revoked}">
+                <div class="verify-icon">⚠️</div>
+                <h1>Certificate revoked</h1>
+                <p>This certificate was issued by CampusCert but is <strong>no longer valid</strong>.</p>
+                <p class="revoked-reason" th:text="'Reason: ' + ${certificate.revokedReason}">Reason</p>
+            </div>
+
+            <!-- ✅ GENUINE -->
+            <div class="verify-result verify-genuine" th:unless="${certificate.revoked}">
+                <div class="verify-icon">✅</div>
+                <h1>Genuine certificate</h1>
+                <p>This certificate was issued by CampusCert and is valid.</p>
+            </div>
+
+            <!-- Details (shown for genuine AND revoked) -->
+            <div class="verify-details">
+                <div>
+                    <span class="detail-label">Awarded to</span>
+                    <strong class="verify-name" th:text="${certificate.recipientName}">Name</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Event</span>
+                    <strong th:text="${certificate.eventTitle}">Event</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Organised by</span>
+                    <strong th:text="${certificate.clubName}">Club</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Event date</span>
+                    <strong th:text="${#temporals.format(certificate.eventDate, 'dd MMMM yyyy')}">date</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Issued on</span>
+                    <strong th:text="${#temporals.format(certificate.issuedAt, 'dd MMMM yyyy')}">date</strong>
+                </div>
+                <div>
+                    <span class="detail-label">Certificate ID</span>
+                    <strong class="mono" th:text="${certificate.code}">CODE</strong>
+                </div>
+            </div>
+
+            <!-- Admin only: revoke -->
+            <form th:if="${isAdmin and !certificate.revoked}"
+                  th:action="@{/verify/{code}/revoke(code=${certificate.code})}" method="post"
+                  class="revoke-form"
+                  onsubmit="return confirm('Revoke this certificate? Anyone who verifies it will see it as revoked.');">
+                <h3>Admin: revoke this certificate</h3>
+                <textarea name="reason" rows="2" maxlength="255" required
+                          placeholder="Reason, e.g. Issued by mistake / Attendance was not genuine"></textarea>
+                <button type="submit" class="btn btn-small btn-danger">Revoke certificate</button>
+            </form>
+        </th:block>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

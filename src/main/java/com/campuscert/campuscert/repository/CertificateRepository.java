@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
+import java.util.List;
 
 public interface CertificateRepository extends JpaRepository<Certificate, Long> {
 
@@ -30,4 +31,14 @@ public interface CertificateRepository extends JpaRepository<Certificate, Long> 
            WHERE c.id = :id
            """)
     Optional<Certificate> findByIdWithDetails(@Param("id") Long id);
+
+    // "My certificates": newest first
+    @Query("""
+           SELECT c FROM Certificate c
+           JOIN FETCH c.registration r
+           JOIN FETCH r.event
+           WHERE r.user.email = :email
+           ORDER BY c.issuedAt DESC
+           """)
+    List<Certificate> findAllForUser(@Param("email") String email);
 }

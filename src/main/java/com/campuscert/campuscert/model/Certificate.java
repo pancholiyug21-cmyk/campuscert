@@ -8,6 +8,19 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "certificate")
 public class Certificate {
+    public void revoke(String reason) {
+        if (revoked) {
+            throw new IllegalStateException("This certificate is already revoked.");
+        }
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("Please give a reason for revoking.");
+        }
+        if (reason.trim().length() > 255) {
+            throw new IllegalArgumentException("The reason must be at most 255 characters.");
+        }
+        this.revoked = true;
+        this.revokedReason = reason.trim();
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

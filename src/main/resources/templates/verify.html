@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Verify a certificate')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="verify-card">
+        <div class="verify-icon">🔍</div>
+        <h1>Verify a certificate</h1>
+        <p class="auth-subtitle">
+            Enter the Certificate ID printed on the certificate, or simply scan its QR code.
+        </p>
+
+        <form th:action="@{/verify}" method="get" class="verify-form">
+            <input type="text" name="code" placeholder="e.g. CERT-7KQ2XM" required autofocus
+                   autocomplete="off" maxlength="30">
+            <button type="submit" class="btn">Verify</button>
+        </form>
+
+        <p class="muted-small">No account needed. Verification is free and public.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

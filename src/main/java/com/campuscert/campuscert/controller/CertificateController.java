@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.ui.Model;
 
 @Controller
 public class CertificateController {
@@ -37,6 +38,12 @@ public class CertificateController {
         this.pdfService = pdfService;
         this.access = access;
         this.baseUrl = baseUrl;
+    }
+    // GET /certificates → the logged-in user's certificates
+    @GetMapping("/certificates")
+    public String myCertificates(Model model, Authentication auth) {
+        model.addAttribute("certificates", certificateRepository.findAllForUser(auth.getName()));
+        return "my-certificates";
     }
 
     // POST /events/5/certificates/issue
@@ -68,6 +75,9 @@ public class CertificateController {
         boolean canManage = access.canManage(auth, certificate.getRegistration().getEvent());
         if (!isOwner && !canManage) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        if (certificate.isRevoked() && !canManage) {
+            throw new ResponseStatusException(HttpStatus.GONE, "This certificate has been revoked.");
         }
 
         String verifyUrl = baseUrl + "/verify/" + certificate.getCode();

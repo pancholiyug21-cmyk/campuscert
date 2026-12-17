@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('My certificates')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+
+    <div class="page-header">
+        <h1>My certificates</h1>
+        <p>Certificates for events you attended. Each one can be verified by anyone using its ID or QR code.</p>
+    </div>
+
+    <section class="grid">
+        <div class="card cert-card" th:each="c : ${certificates}">
+            <div class="cert-card-top">
+                <span class="badge">🏅 Certificate</span>
+                <span class="status status-rejected" th:if="${c.revoked}">Revoked</span>
+            </div>
+            <h3 th:text="${c.eventTitle}">Event</h3>
+            <p class="club" th:text="'by ' + ${c.clubName}">by Club</p>
+            <ul class="event-meta">
+                <li>📅 <span th:text="${#temporals.format(c.eventDate, 'dd MMM yyyy')}">date</span></li>
+                <li>🔖 <span class="mono" th:text="${c.code}">CODE</span></li>
+            </ul>
+            <div class="form-actions" th:unless="${c.revoked}">
+                <a th:href="@{/certificates/{id}/pdf(id=${c.id})}" class="btn btn-success" target="_blank">Download PDF</a>
+                <a th:href="@{/verify/{code}(code=${c.code})}" class="btn btn-outline" target="_blank">Verify page</a>
+            </div>
+            <p class="muted-small" th:if="${c.revoked}" th:text="'Reason: ' + ${c.revokedReason}">Reason</p>
+        </div>
+    </section>
+
+    <div class="empty-state" th:if="${certificates.isEmpty()}">
+        <p>No certificates yet. Attend an event and get checked in to earn one!</p>
+        <a th:href="@{/events}" class="btn">Browse events</a>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

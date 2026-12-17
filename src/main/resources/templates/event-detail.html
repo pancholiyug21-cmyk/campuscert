@@ -50,7 +50,7 @@
                 <div class="form-actions">
                     <a th:href="@{/registrations/{id}(id=${myRegistration.id})}" class="btn">🎟️ View my pass</a>
                     <a th:href="@{/certificates/{id}/pdf(id=${myCertificate.id})}" class="btn btn-success"
-                       target="_blank" th:if="${myCertificate}">🏅 Download certificate</a>
+                       target="_blank" th:if="${myCertificate != null and !myCertificate.revoked}">🏅 Download certificate</a>
                     <form th:action="@{/events/{id}/cancel(id=${event.id})}" method="post" class="inline-form"
                           onsubmit="return confirm('Cancel your registration? Your seat will be given to someone else.');">
                         <button type="submit" class="btn btn-outline">Cancel registration</button>

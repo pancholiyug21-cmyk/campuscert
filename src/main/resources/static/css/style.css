@@ -486,3 +486,80 @@ button.btn-outline { border: 2px solid var(--primary); }
 }
 .cert-box h3 { margin-bottom: 6px; }
 .cert-box p { color: var(--muted); margin-bottom: 14px; }
+/* ========== Navbar wraps on small screens ========== */
+.nav-links { flex-wrap: wrap; justify-content: flex-end; }
+
+/* ========== Verify pages ========== */
+.verify-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    max-width: 560px;
+    margin: 60px auto;
+    text-align: center;
+}
+.verify-card h1 { margin-bottom: 6px; }
+.verify-icon { font-size: 3rem; margin-bottom: 8px; }
+.verify-form { display: flex; gap: 10px; margin: 20px 0 12px; }
+.verify-form input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-family: monospace;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.verify-wrap { max-width: 680px; margin: 40px auto 60px; }
+.verify-result {
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.verify-result h1 { font-size: 1.8rem; margin-bottom: 6px; }
+.verify-genuine  { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.verify-revoked  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.verify-notfound { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.revoked-reason { margin-top: 10px; font-weight: 600; }
+
+.verify-details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+.verify-details .detail-label { display: block; color: var(--muted); font-size: 0.85rem; }
+.verify-name { font-size: 1.3rem; color: var(--primary); }
+.mono { font-family: monospace; letter-spacing: 0.05em; }
+
+.revoke-form {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px dashed #dc2626;
+    border-radius: var(--radius);
+    background: #fff;
+}
+.revoke-form h3 { font-size: 1rem; margin-bottom: 10px; color: #991b1b; }
+.revoke-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    margin-bottom: 10px;
+}
+
+.cert-card-top { display: flex; justify-content: space-between; align-items: center; }
+
+@media (max-width: 640px) {
+    .verify-details { grid-template-columns: 1fr; }
+    .verify-form { flex-direction: column; }
+}
