@@ -41,4 +41,8 @@ public interface CertificateRepository extends JpaRepository<Certificate, Long> 
            ORDER BY c.issuedAt DESC
            """)
     List<Certificate> findAllForUser(@Param("email") String email);
+
+    // Certificate + its owner (to know if the person verifying IS the owner)
+    @Query("SELECT c FROM Certificate c JOIN FETCH c.registration r JOIN FETCH r.user WHERE c.code = :code")
+    Optional<Certificate> findByCodeWithOwner(@Param("code") String code);
 }

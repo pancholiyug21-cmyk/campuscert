@@ -24,6 +24,7 @@
             <ul class="event-meta">
                 <li>📅 <span th:text="${#temporals.format(c.eventDate, 'dd MMM yyyy')}">date</span></li>
                 <li>🔖 <span class="mono" th:text="${c.code}">CODE</span></li>
+                <li>👁️ <span th:text="'Verified ' + ${verifyCounts.get(c.id) ?: 0} + ' times'">Verified 0 times</span></li>
             </ul>
             <div class="form-actions" th:unless="${c.revoked}">
                 <a th:href="@{/certificates/{id}/pdf(id=${c.id})}" class="btn btn-success" target="_blank">Download PDF</a>

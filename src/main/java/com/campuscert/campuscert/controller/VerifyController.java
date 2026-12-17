@@ -2,6 +2,8 @@ package com.campuscert.campuscert.controller;
 
 import com.campuscert.campuscert.model.Certificate;
 import com.campuscert.campuscert.service.CertificateService;
+import com.campuscert.campuscert.service.VerificationService;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +17,11 @@ import java.nio.charset.StandardCharsets;
 public class VerifyController {
 
     private final CertificateService certificateService;
+    private final VerificationService verificationService;
 
-    public VerifyController(CertificateService certificateService) {
+    public VerifyController(CertificateService certificateService, VerificationService verificationService) {
         this.certificateService = certificateService;
+        this.verificationService = verificationService;
     }
 
     // GET /verify → the "enter a code" form
@@ -33,10 +37,10 @@ public class VerifyController {
 
     // GET /verify/CERT-7KQ2XM → the result page (what the QR code opens)
     @GetMapping("/{code}")
-    public String verifyResult(@PathVariable String code, Model model) {
+    public String verifyResult(@PathVariable String code, Model model, Authentication auth) {
         String clean = CertificateService.normalizeCode(code);
         model.addAttribute("code", clean);
-        certificateService.findByCode(clean)
+        verificationService.verify(clean, auth)
                 .ifPresent(c -> model.addAttribute("certificate", c));
         return "verify-result";
     }

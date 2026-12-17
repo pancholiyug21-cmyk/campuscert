@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.ui.Model;
+import com.campuscert.campuscert.repository.VerificationLogRepository;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class CertificateController {
@@ -27,22 +31,36 @@ public class CertificateController {
     private final CertificatePdfService pdfService;
     private final EventAccessService access;
     private final String baseUrl;
-
+    private final VerificationLogRepository verificationLogRepository;
     public CertificateController(CertificateService certificateService,
                                  CertificateRepository certificateRepository,
                                  CertificatePdfService pdfService,
                                  EventAccessService access,
-                                 @Value("${app.base-url}") String baseUrl) {
+                                 @Value("${app.base-url}") String baseUrl,
+                                 VerificationLogRepository verificationLogRepository) {
         this.certificateService = certificateService;
         this.certificateRepository = certificateRepository;
         this.pdfService = pdfService;
         this.access = access;
         this.baseUrl = baseUrl;
+        this.verificationLogRepository = verificationLogRepository;
     }
     // GET /certificates → the logged-in user's certificates
+    // GET /certificates → the logged-in user's certificates + how often each was verified
     @GetMapping("/certificates")
     public String myCertificates(Model model, Authentication auth) {
-        model.addAttribute("certificates", certificateRepository.findAllForUser(auth.getName()));
+        List<Certificate> certificates = certificateRepository.findAllForUser(auth.getName());
+        model.addAttribute("certificates", certificates);
+
+        Map<Long, Long> verifyCounts = Map.of();
+        if (!certificates.isEmpty()) {
+            List<Long> ids = certificates.stream().map(Certificate::getId).toList();
+            verifyCounts = verificationLogRepository.countByCertificateIds(ids).stream()
+                    .collect(Collectors.toMap(
+                            VerificationLogRepository.CertificateVerificationCount::getCertificateId,
+                            VerificationLogRepository.CertificateVerificationCount::getTotal));
+        }
+        model.addAttribute("verifyCounts", verifyCounts);
         return "my-certificates";
     }
 
