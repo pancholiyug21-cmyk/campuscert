@@ -32,4 +32,20 @@ public interface ClubRepository extends JpaRepository<Club, Long> {
 
     // Does this user coordinate at least one approved club?
     boolean existsByStatusAndCoordinatorEmail(String status, String email);
+    long countByStatus(String status);
+
+    interface ClubStats {
+        String getName();
+        Long getEvents();
+        Long getAttendees();
+    }
+
+    @Query("""
+           SELECT c.name AS name,
+                  (SELECT COUNT(e) FROM Event e WHERE e.club = c) AS events,
+                  (SELECT COUNT(a) FROM Attendance a WHERE a.registration.event.club = c) AS attendees
+           FROM Club c
+           WHERE c.status = 'approved'
+           """)
+    List<ClubStats> findClubStats();
 }

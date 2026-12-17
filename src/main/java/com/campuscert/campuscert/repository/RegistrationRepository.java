@@ -7,6 +7,8 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Pageable;
+import java.time.LocalDateTime;
 
 public interface RegistrationRepository extends JpaRepository<Registration, Long> {
 
@@ -52,4 +54,11 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
              AND NOT EXISTS (SELECT c FROM Certificate c WHERE c.registration = r)
            """)
     List<Registration> findAttendedWithoutCertificate(@Param("eventId") Long eventId);
+    // Just the registration times since a date (for the chart)
+    @Query("SELECT r.registeredAt FROM Registration r WHERE r.registeredAt >= :since")
+    List<LocalDateTime> findRegistrationTimesSince(@Param("since") LocalDateTime since);
+
+    // Latest registrations for "Recent activity"
+    @Query("SELECT r FROM Registration r JOIN FETCH r.user JOIN FETCH r.event ORDER BY r.registeredAt DESC")
+    List<Registration> findRecent(Pageable pageable);
 }

@@ -23,4 +23,8 @@ public interface VerificationLogRepository extends JpaRepository<VerificationLog
            GROUP BY v.certificate.id
            """)
     List<CertificateVerificationCount> countByCertificateIds(@Param("ids") List<Long> ids);
+    long countByResult(String result);
+
+    // Spring reads "Top5" as "LIMIT 5"
+    List<VerificationLog> findTop5ByOrderByVerifiedAtDesc();
 }
