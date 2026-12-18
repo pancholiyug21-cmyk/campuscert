@@ -10,30 +10,60 @@
 
     <div class="page-header page-header-row">
         <div>
-            <h1>Upcoming events</h1>
-            <p th:text="${events.size()} + ' events open for registration'">0 events</p>
+            <h1>Events</h1>
+            <p th:text="${events.size()} + (${view == 'past'} ? ' past events' : ' upcoming events')">0 events</p>
         </div>
         <a th:href="@{/events/manage}" class="btn btn-outline" th:if="${canManageEvents}">⚙️ Manage events</a>
     </div>
 
+    <!-- Tabs: keep the current search + category when switching -->
+    <div class="tabs">
+        <a th:href="@{/events(view='upcoming', q=${q}, category=${category})}"
+           th:classappend="${view == 'upcoming'} ? 'active'">Upcoming</a>
+        <a th:href="@{/events(view='past', q=${q}, category=${category})}"
+           th:classappend="${view == 'past'} ? 'active'">Past</a>
+    </div>
+
+    <!-- Search + filter (GET form → the filters appear in the URL) -->
+    <form th:action="@{/events}" method="get" class="filter-bar">
+        <input type="hidden" name="view" th:value="${view}">
+        <input type="search" name="q" th:value="${q}" placeholder="Search by title, club or venue…">
+        <select name="category">
+            <option value="">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                    th:selected="${c == category}">Workshop</option>
+        </select>
+        <button type="submit" class="btn">Search</button>
+        <a th:href="@{/events(view=${view})}" class="btn btn-outline"
+           th:if="${!#strings.isEmpty(q) or !#strings.isEmpty(category)}">Clear</a>
+    </form>
+
     <section class="grid">
         <div class="card event-card" th:each="event : ${events}">
-
             <span class="badge" th:text="${event.category}">Category</span>
-
             <h3><a th:href="@{/events/{id}(id=${event.id})}" th:text="${event.title}" class="card-title-link">Event title</a></h3>
             <p class="club" th:text="'by ' + ${event.clubName}">by Club</p>
 
             <ul class="event-meta">
                 <li>📅 <span th:text="${#temporals.format(event.startAt, 'dd MMM yyyy, hh:mm a')}">date</span></li>
                 <li>📍 <span th:text="${event.venue}">venue</span></li>
-                <li>🎟️ <span th:text="${event.seatsLeft} + ' of ' + ${event.seatLimit} + ' seats left'">seats</span></li>
+                <li th:if="${view == 'upcoming'}">🎟️ <span th:text="${event.seatsLeft} + ' of ' + ${event.seatLimit} + ' seats left'">seats</span></li>
+                <li th:if="${view == 'past'}">👥 <span th:text="${event.seatsTaken} + ' registered'">0 registered</span></li>
             </ul>
 
-            <a th:href="@{/events/{id}(id=${event.id})}" class="btn" th:unless="${event.full}">View &amp; register</a>
-            <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-disabled" th:if="${event.full}">Event full</a>
+            <th:block th:if="${view == 'upcoming'}">
+                <a th:href="@{/events/{id}(id=${event.id})}" class="btn" th:unless="${event.full}">View &amp; register</a>
+                <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-disabled" th:if="${event.full}">Event full</a>
+            </th:block>
+            <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-outline" th:if="${view == 'past'}">View details</a>
         </div>
     </section>
+
+    <div class="empty-state" th:if="${events.isEmpty()}">
+        <p th:if="${!#strings.isEmpty(q) or !#strings.isEmpty(category)}">No events match your search.</p>
+        <p th:if="${#strings.isEmpty(q) and #strings.isEmpty(category)}"
+           th:text="${view == 'past'} ? 'No past events yet.' : 'No upcoming events right now. Check back soon!'">No events</p>
+    </div>
 
 </main>
 

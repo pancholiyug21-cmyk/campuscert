@@ -20,6 +20,8 @@ import java.util.List;
 import com.campuscert.campuscert.repository.RegistrationRepository;
 import com.campuscert.campuscert.repository.AttendanceRepository;
 import com.campuscert.campuscert.repository.CertificateRepository;
+import org.springframework.data.domain.Sort;
+import java.time.LocalDateTime;
 
 @Controller
 @RequestMapping("/events")
@@ -47,9 +49,31 @@ public class EventController {
 
     // ---------- Public ----------
 
+    // GET /events?view=upcoming|past&q=...&category=...
     @GetMapping
-    public String listEvents(Model model) {
-        model.addAttribute("events", eventRepository.findByStatusWithClub(Event.PUBLISHED));
+    public String listEvents(@RequestParam(defaultValue = "upcoming") String view,
+                             @RequestParam(required = false) String q,
+                             @RequestParam(required = false) String category,
+                             Model model) {
+        boolean past = "past".equals(view);
+        LocalDateTime now = LocalDateTime.now();
+
+        // Upcoming = from now on; Past = everything before now
+        LocalDateTime from = past ? LocalDateTime.of(2000, 1, 1, 0, 0) : now;
+        LocalDateTime to   = past ? now : LocalDateTime.of(9999, 12, 31, 23, 59);
+
+        String cleanQ = (q == null) ? "" : q.trim();
+        String pattern = cleanQ.isEmpty() ? "" : "%" + cleanQ.toLowerCase() + "%";
+        // Only accept known categories (ignore anything else typed into the URL)
+        String cleanCategory = (category != null && CATEGORIES.contains(category)) ? category : "";
+
+        Sort sort = past ? Sort.by("startAt").descending() : Sort.by("startAt").ascending();
+
+        model.addAttribute("events", eventRepository.searchPublished(from, to, cleanCategory, pattern, sort));
+        model.addAttribute("view", past ? "past" : "upcoming");
+        model.addAttribute("q", cleanQ);
+        model.addAttribute("category", cleanCategory);
+        model.addAttribute("categories", CATEGORIES);
         return "events";
     }
 

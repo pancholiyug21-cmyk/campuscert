@@ -60,8 +60,9 @@
 
             <!-- Not registered -->
             <th:block th:unless="${myRegistration}">
-                <span class="btn btn-disabled" th:if="${event.full}">Event full</span>
-                <th:block th:unless="${event.full}">
+                <span class="btn btn-disabled" th:if="${event.hasStarted()}">Registration closed: this event has started</span>
+                <span class="btn btn-disabled" th:if="${!event.hasStarted() and event.full}">Event full</span>
+                <th:block th:if="${!event.hasStarted() and !event.full}">
                     <form th:action="@{/events/{id}/register(id=${event.id})}" method="post"
                           class="inline-form" th:if="${currentUserName}">
                         <button type="submit" class="btn">Register for this event</button>

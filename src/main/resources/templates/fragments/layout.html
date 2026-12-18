@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title} + ' · CampusCert'">CampusCert</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/nav.js}" defer></script>
 </head>
 
 <body>
@@ -14,7 +15,12 @@
 <!-- 2. NAVBAR fragment -->
 <nav th:fragment="navbar" class="navbar">
     <a th:href="@{/}" class="logo">🎓 CampusCert</a>
-    <div class="nav-links">
+
+    <!-- Only visible on small screens -->
+    <button type="button" class="nav-toggle" aria-label="Open menu"
+            aria-expanded="false" aria-controls="nav-links">☰</button>
+
+    <div class="nav-links" id="nav-links">
         <a th:href="@{/}">Home</a>
         <a th:href="@{/events}">Events</a>
         <a th:href="@{/clubs}">Clubs</a>
