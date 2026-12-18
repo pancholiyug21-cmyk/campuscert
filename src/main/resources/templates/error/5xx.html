@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Something went wrong')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container">
+    <div class="error-page">
+        <div class="error-code" th:text="${status}">500</div>
+        <h1>Something went wrong on our side</h1>
+        <p>Sorry! The problem has been logged. Please try again in a moment.</p>
+        <a th:href="@{/}" class="btn">Go home</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
