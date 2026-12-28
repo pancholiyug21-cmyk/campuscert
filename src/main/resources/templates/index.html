@@ -6,52 +6,109 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<main class="container">
+<main class="pp-home">
 
-    <section class="hero">
-        <h1>Campus events, <span>verified</span>.</h1>
-        <p th:text="${appName} + ' lets clubs run events, take attendance by QR code, and issue certificates anyone can verify in seconds.'">
-            Description
-        </p>
-        <div class="hero-buttons">
-            <a th:href="@{/events}" class="btn">Browse events</a>
-            <a th:href="@{/verify}" class="btn btn-outline">Verify a certificate</a>
-        </div>
-    </section>
-
-    <section class="grid">
-        <div class="card">
-            <div class="icon">📝</div>
-            <h3>Easy registration</h3>
-            <p>Students register in one click and get a personal QR pass.</p>
-        </div>
-        <div class="card">
-            <div class="icon">📱</div>
-            <h3>QR attendance</h3>
-            <p>Coordinators scan passes at the door. No paper sheets.</p>
-        </div>
-        <div class="card">
-            <div class="icon">✅</div>
-            <h3>Verifiable certificates</h3>
-            <p>Every certificate has a QR code recruiters can scan to confirm it's genuine.</p>
-        </div>
-    </section>
-    <section class="home-section" th:unless="${upcomingEvents.isEmpty()}">
-        <div class="page-header-row">
-            <h2>📅 Coming up</h2>
-            <a th:href="@{/events}" class="btn btn-outline btn-small">See all events →</a>
-        </div>
-        <div class="grid">
-            <div class="card event-card" th:each="event : ${upcomingEvents}">
-                <span class="badge" th:text="${event.category}">Category</span>
-                <h3><a th:href="@{/events/{id}(id=${event.id})}" th:text="${event.title}" class="card-title-link">Event</a></h3>
-                <p class="club" th:text="'by ' + ${event.clubName}">by Club</p>
-                <ul class="event-meta">
-                    <li>📅 <span th:text="${#temporals.format(event.startAt, 'dd MMM yyyy, hh:mm a')}">date</span></li>
-                    <li>📍 <span th:text="${event.venue}">venue</span></li>
-                </ul>
-                <a th:href="@{/events/{id}(id=${event.id})}" class="btn">View &amp; register</a>
+    <!-- ========== HERO (yellow band) ========== -->
+    <section class="pp-hero">
+        <div class="pp-wrap pp-hero-inner">
+            <div class="pp-hero-text">
+                <span class="pp-kicker">For clubs, students &amp; recruiters</span>
+                <h1>Campus events, <span class="pp-highlight">verified.</span></h1>
+                <p th:text="${appName} + ' lets clubs run events, take attendance by QR code, and issue certificates anyone can verify in seconds.'">
+                    Description
+                </p>
+                <div class="pp-hero-buttons">
+                    <a th:href="@{/events}" class="pp-btn pp-btn-dark">Browse events →</a>
+                    <a th:href="@{/verify}" class="pp-btn pp-btn-light">Verify a certificate</a>
+                </div>
             </div>
+
+            <!-- Decorative example pass (not real data) -->
+            <div class="pp-hero-art" aria-hidden="true">
+                <div class="pp-pass">
+                    <div class="pp-pass-head">
+                        <div class="pp-pass-label">EVENT PASS</div>
+                        <div class="pp-pass-title">Your event</div>
+                        <div class="pp-pass-club">Your club</div>
+                    </div>
+                    <div class="pp-pass-body">
+                        <svg width="168" height="168" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg>
+                        <div class="pp-pass-code">8024F526</div>
+                    </div>
+                    <div class="pp-pass-foot"><span>Venue</span><strong>Date · Time</strong></div>
+                </div>
+                <div class="pp-stamp">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                    <span>GENUINE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== THREE STEPS ========== -->
+    <section class="pp-wrap pp-section">
+        <h2 class="pp-h2">From sign-up to certificate,<br>in three steps.</h2>
+        <div class="pp-grid">
+            <div class="pp-step">
+                <div class="pp-step-head pp-bg-pink">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+                    <span class="pp-step-num">01</span>
+                </div>
+                <div class="pp-step-body">
+                    <h3>Easy registration</h3>
+                    <p>Students register in one click and get a personal QR pass.</p>
+                </div>
+            </div>
+            <div class="pp-step">
+                <div class="pp-step-head pp-bg-blue">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+                    <span class="pp-step-num">02</span>
+                </div>
+                <div class="pp-step-body">
+                    <h3>QR attendance</h3>
+                    <p>Coordinators scan passes at the door. No paper sheets.</p>
+                </div>
+            </div>
+            <div class="pp-step">
+                <div class="pp-step-head pp-bg-green">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 9l2 2 4-4M8.5 14.5L7 21l5-2.5 5 2.5-1.5-6.5"/></svg>
+                    <span class="pp-step-num">03</span>
+                </div>
+                <div class="pp-step-body">
+                    <h3>Verifiable certificates</h3>
+                    <p>Every certificate has a QR code recruiters can scan to confirm it's genuine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMING UP (real events from the database) ========== -->
+    <section class="pp-wrap pp-section pp-section-last" th:unless="${upcomingEvents.isEmpty()}">
+        <div class="pp-row">
+            <h2 class="pp-h2">Coming up</h2>
+            <a th:href="@{/events}" class="pp-link">See all events →</a>
+        </div>
+        <div class="pp-grid">
+            <article class="pp-event" th:each="event, iter : ${upcomingEvents}"
+                     th:classappend="${'pp-tone-' + (iter.index % 3)}">
+                <span class="pp-chip" th:text="${event.category}">Category</span>
+                <h3><a th:href="@{/events/{id}(id=${event.id})}" th:text="${event.title}">Event</a></h3>
+                <p class="pp-event-club" th:text="'by ' + ${event.clubName}">by Club</p>
+                <ul class="pp-event-meta">
+                    <li th:text="${#temporals.format(event.startAt, 'dd MMM yyyy, hh:mm a')}">date</li>
+                    <li th:text="${event.venue}">venue</li>
+                </ul>
+                <a th:href="@{/events/{id}(id=${event.id})}" class="pp-btn pp-btn-dark pp-btn-block">View &amp; register</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- No events yet: a friendly empty state instead of nothing -->
+    <section class="pp-wrap pp-section pp-section-last" th:if="${upcomingEvents.isEmpty()}">
+        <div class="pp-empty">
+            <h2 class="pp-h2">No events yet</h2>
+            <p>New events will show up here as soon as a club publishes them.</p>
+            <a th:href="@{/clubs}" class="pp-btn pp-btn-light">Explore clubs</a>
         </div>
     </section>
 
