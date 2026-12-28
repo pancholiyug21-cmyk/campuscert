@@ -102,8 +102,8 @@ body {
     flex-wrap: wrap;
     gap: 56px;
     align-items: center;
-    padding-top: 88px;
-    padding-bottom: 96px;
+    padding-top: 80px;
+    padding-bottom: 120px;   /* room for the slider controls */
 }
 .pp-hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
 .pp-kicker {
@@ -117,8 +117,8 @@ body {
     padding: 8px 14px;
     border-radius: 999px;
 }
-.pp-hero h1 {
-    font-size: clamp(2.8rem, 7vw, 6rem);
+.pp-hero-title {
+    font-size: clamp(2.6rem, 6.5vw, 5.6rem);
     line-height: .98;
     letter-spacing: -0.03em;
     font-weight: 700;
@@ -138,6 +138,7 @@ body {
 .pp-hero-art { flex: 1 1 320px; display: flex; justify-content: center; position: relative; padding: 24px; }
 .pp-pass {
     width: 300px;
+    color: var(--pop-ink);
     background: #FFFFFF;
     border: var(--pop-border);
     border-radius: 22px;
@@ -176,6 +177,161 @@ body {
     justify-content: center;
     font-weight: 700;
     letter-spacing: .1em;
+}
+
+/* ---------- Hero slideshow ---------- */
+.pp-slider { position: relative; overflow: hidden; }
+
+/* All slides sit in the same grid cell, so the hero is as tall as the
+   tallest slide and nothing jumps when the slide changes. */
+.pp-slides { display: grid; }
+.pp-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(48px);
+    transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+}
+.pp-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .5s ease, transform .5s ease;
+}
+.pp-slide-yellow { background: var(--pop-yellow); }
+.pp-slide-blue   { background: var(--pop-blue); color: #FFFFFF; }
+.pp-slide-pink   { background: var(--pop-pink); }
+.pp-slide-green  { background: var(--pop-green); }
+.pp-hl-yellow    { background: var(--pop-yellow); color: var(--pop-ink); }
+
+/* Slide 2: pass tilted the other way, pink header */
+.pp-pass-tilt-left { transform: rotate(-4deg); }
+.pp-head-pink { background: var(--pop-pink); color: var(--pop-ink); }
+
+/* Slide 3: phone with scanner */
+.pp-phone {
+    width: 250px;
+    background: var(--pop-ink);
+    border-radius: 36px;
+    padding: 14px;
+    box-shadow: 10px 10px 0 #FFFFFF;
+    border: var(--pop-border);
+    transform: rotate(-3deg);
+}
+.pp-phone-screen {
+    background: #2B2B2B;
+    border-radius: 26px;
+    padding: 40px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+.pp-viewfinder { position: relative; padding: 18px; }
+.pp-corner { position: absolute; width: 26px; height: 26px; border: 4px solid var(--pop-yellow); }
+.pp-c1 { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.pp-c2 { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.pp-c3 { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.pp-c4 { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.pp-toast {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pop-green);
+    color: var(--pop-ink);
+    border: var(--pop-border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 700;
+}
+
+/* Slide 4: certificate */
+.pp-cert {
+    width: 340px;
+    background: #FFFFFF;
+    border: var(--pop-border);
+    border-radius: 14px;
+    box-shadow: 10px 10px 0 var(--pop-ink);
+    padding: 12px;
+    transform: rotate(2deg);
+}
+.pp-cert-inner {
+    position: relative;
+    border: 2px solid var(--pop-blue);
+    outline: 1px solid var(--pop-blue);
+    outline-offset: -6px;
+    border-radius: 6px;
+    padding: 26px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--pop-ink);
+}
+.pp-cert-small { font-size: .8rem; font-weight: 700; color: var(--pop-blue); }
+.pp-cert-title { font-size: .95rem; font-weight: 700; letter-spacing: .06em; }
+.pp-cert-name { font-size: 1.5rem; font-weight: 700; color: #C2185B; margin: 6px 0; }
+.pp-cert-line { width: 80%; height: 6px; border-radius: 3px; background: #E8E2D2; }
+.pp-cert-line-short { width: 55%; margin-bottom: 30px; }
+.pp-cert-qr { position: absolute; right: 14px; bottom: 12px; line-height: 0; }
+
+/* Controls */
+.pp-slider-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    display: none;              /* shown by JS (see .is-ready) */
+}
+.pp-slider.is-ready .pp-slider-bar { display: block; }
+.pp-slider-controls { display: flex; align-items: center; gap: 12px; }
+.pp-ctl {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: var(--pop-ink);
+    border: var(--pop-border);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--pop-ink);
+    cursor: pointer;
+}
+.pp-ctl:hover { background: var(--pop-cream); }
+.pp-ctl:focus-visible, .pp-dot:focus-visible { outline: 3px solid var(--pop-ink); outline-offset: 3px; }
+.pp-ico-play { display: none; }
+.pp-slider.is-paused .pp-ico-pause { display: none; }
+.pp-slider.is-paused .pp-ico-play { display: block; }
+
+.pp-dots { display: flex; gap: 6px; }
+.pp-dot {
+    width: 44px;                /* big touch target... */
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pp-dot::before {               /* ...small visible dot */
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: var(--pop-border);
+    transition: width .3s;
+}
+.pp-dot[aria-current="true"]::before { width: 36px; background: var(--pop-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-slide, .pp-slide.is-active { transition: none; transform: none; }
+    .pp-pass-tilt-left, .pp-phone, .pp-cert { transform: none; }
 }
 
 /* ---------- Sections ---------- */
@@ -261,6 +417,10 @@ body {
     .pp-hero p { font-size: 1.1rem; }
     .pp-pass { width: 260px; }
     .pp-stamp { width: 96px; height: 96px; font-size: .8rem; }
+    .pp-phone { width: 210px; }
+    .pp-cert { width: 280px; }
+    .pp-slider-bar { bottom: 18px; }
+    .pp-ctl { width: 42px; height: 42px; }
     .pp-section { padding-top: 56px; }
     .pp-section-last { padding-bottom: 64px; }
 }

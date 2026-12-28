@@ -8,39 +8,146 @@
 
 <main class="pp-home">
 
-    <!-- ========== HERO (yellow band) ========== -->
-    <section class="pp-hero">
-        <div class="pp-wrap pp-hero-inner">
-            <div class="pp-hero-text">
-                <span class="pp-kicker">For clubs, students &amp; recruiters</span>
-                <h1>Campus events, <span class="pp-highlight">verified.</span></h1>
-                <p th:text="${appName} + ' lets clubs run events, take attendance by QR code, and issue certificates anyone can verify in seconds.'">
-                    Description
-                </p>
-                <div class="pp-hero-buttons">
-                    <a th:href="@{/events}" class="pp-btn pp-btn-dark">Browse events →</a>
-                    <a th:href="@{/verify}" class="pp-btn pp-btn-light">Verify a certificate</a>
+    <!-- ========== HERO SLIDESHOW ==========
+         4 slides; static/js/hero-slider.js moves between them.
+         Without JavaScript, slide 1 simply shows on its own. -->
+    <section class="pp-hero pp-slider" data-slider aria-roledescription="carousel" aria-label="What CampusCert does">
+        <div class="pp-slides" data-slides aria-live="off">
+
+            <!-- Slide 1: intro (yellow) -->
+            <div class="pp-slide pp-slide-yellow is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <div class="pp-wrap pp-hero-inner">
+                    <div class="pp-hero-text">
+                        <span class="pp-kicker">For clubs, students &amp; recruiters</span>
+                        <h1 class="pp-hero-title">Campus events, <span class="pp-highlight">verified.</span></h1>
+                        <p th:text="${appName} + ' lets clubs run events, take attendance by QR code, and issue certificates anyone can verify in seconds.'">
+                            Description
+                        </p>
+                        <div class="pp-hero-buttons">
+                            <a th:href="@{/events}" class="pp-btn pp-btn-dark">Browse events →</a>
+                            <a th:href="@{/verify}" class="pp-btn pp-btn-light">Verify a certificate</a>
+                        </div>
+                    </div>
+                    <div class="pp-hero-art" aria-hidden="true">
+                        <div class="pp-pass">
+                            <div class="pp-pass-head">
+                                <div class="pp-pass-label">EVENT PASS</div>
+                                <div class="pp-pass-title">Your event</div>
+                                <div class="pp-pass-club">Your club</div>
+                            </div>
+                            <div class="pp-pass-body">
+                                <svg width="168" height="168" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg>
+                                <div class="pp-pass-code">8024F526</div>
+                            </div>
+                            <div class="pp-pass-foot"><span>Venue</span><strong>Date · Time</strong></div>
+                        </div>
+                        <div class="pp-stamp"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>GENUINE</span></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Decorative example pass (not real data) -->
-            <div class="pp-hero-art" aria-hidden="true">
-                <div class="pp-pass">
-                    <div class="pp-pass-head">
-                        <div class="pp-pass-label">EVENT PASS</div>
-                        <div class="pp-pass-title">Your event</div>
-                        <div class="pp-pass-club">Your club</div>
+            <!-- Slide 2: students (blue) -->
+            <div class="pp-slide pp-slide-blue" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <div class="pp-wrap pp-hero-inner">
+                    <div class="pp-hero-text">
+                        <span class="pp-kicker">For students</span>
+                        <h2 class="pp-hero-title">Register in <span class="pp-highlight pp-hl-yellow">one click.</span></h2>
+                        <p>Pick an event, tap Register, and your personal QR pass is ready in My passes. No forms, no queues.</p>
+                        <div class="pp-hero-buttons">
+                            <a th:href="@{/events}" class="pp-btn pp-btn-dark">Find an event →</a>
+                            <a th:href="@{/signup}" th:if="${currentUserName == null}" class="pp-btn pp-btn-light">Create an account</a>
+                        </div>
                     </div>
-                    <div class="pp-pass-body">
-                        <svg width="168" height="168" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg>
-                        <div class="pp-pass-code">8024F526</div>
+                    <div class="pp-hero-art" aria-hidden="true">
+                        <div class="pp-pass pp-pass-tilt-left">
+                            <div class="pp-pass-head pp-head-pink">
+                                <div class="pp-pass-label">YOUR PASS</div>
+                                <div class="pp-pass-title">Registered ✓</div>
+                                <div class="pp-pass-club">Show this at the door</div>
+                            </div>
+                            <div class="pp-pass-body">
+                                <svg width="168" height="168" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg>
+                                <div class="pp-pass-code">8024F526</div>
+                            </div>
+                            <div class="pp-pass-foot"><span>My passes</span><strong>Ready</strong></div>
+                        </div>
                     </div>
-                    <div class="pp-pass-foot"><span>Venue</span><strong>Date · Time</strong></div>
                 </div>
-                <div class="pp-stamp">
-                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-                    <span>GENUINE</span>
+            </div>
+
+            <!-- Slide 3: coordinators (pink) -->
+            <div class="pp-slide pp-slide-pink" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <div class="pp-wrap pp-hero-inner">
+                    <div class="pp-hero-text">
+                        <span class="pp-kicker">For club coordinators</span>
+                        <h2 class="pp-hero-title">Scan passes <span class="pp-highlight pp-hl-yellow">at the door.</span></h2>
+                        <p>Open the scanner on any phone. Each QR pass checks a student in instantly, with a beep and a live counter.</p>
+                        <div class="pp-hero-buttons">
+                            <a th:href="@{/clubs}" class="pp-btn pp-btn-dark">Explore clubs →</a>
+                        </div>
+                    </div>
+                    <div class="pp-hero-art" aria-hidden="true">
+                        <div class="pp-phone">
+                            <div class="pp-phone-screen">
+                                <div class="pp-viewfinder">
+                                    <span class="pp-corner pp-c1"></span><span class="pp-corner pp-c2"></span>
+                                    <span class="pp-corner pp-c3"></span><span class="pp-corner pp-c4"></span>
+                                    <svg width="112" height="112" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg>
+                                </div>
+                                <div class="pp-toast"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Checked in</span></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Slide 4: recruiters (green) -->
+            <div class="pp-slide pp-slide-green" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <div class="pp-wrap pp-hero-inner">
+                    <div class="pp-hero-text">
+                        <span class="pp-kicker">For recruiters</span>
+                        <h2 class="pp-hero-title">Certificates anyone <span class="pp-highlight">can verify.</span></h2>
+                        <p>Every certificate carries a QR code. Scan it, or type its code, and see in seconds whether it is genuine.</p>
+                        <div class="pp-hero-buttons">
+                            <a th:href="@{/verify}" class="pp-btn pp-btn-dark">Verify a certificate →</a>
+                        </div>
+                    </div>
+                    <div class="pp-hero-art" aria-hidden="true">
+                        <div class="pp-cert">
+                            <div class="pp-cert-inner">
+                                <div class="pp-cert-small">CampusCert</div>
+                                <div class="pp-cert-title">CERTIFICATE OF PARTICIPATION</div>
+                                <div class="pp-cert-name">Student name</div>
+                                <div class="pp-cert-line"></div>
+                                <div class="pp-cert-line pp-cert-line-short"></div>
+                                <div class="pp-cert-qr"><svg width="56" height="56" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><rect width="21" height="21" fill="#FFFFFF"/><path fill="#111111" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#FFFFFF" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#111111" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h1v2H9zM11 4h2v2h-2zM8 6h1v1H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h2v2H3zM6 9h3v1H6zM9 10h2v2H9zM12 9h1v3h-1zM14 8h2v1h-2zM17 8h1v2h-1zM19 9h2v1h-2zM15 10h2v2h-2zM18 11h3v1h-3zM1 11h2v2H1zM4 12h3v1H4zM8 13h2v1H8zM11 13h3v1h-3zM14 14h2v2h-2zM17 13h1v3h-1zM19 15h2v2h-2zM8 15h2v2H8zM11 16h2v1h-2zM9 18h3v1H9zM13 18h1v3h-1zM15 17h2v1h-2zM16 19h3v2h-3zM8 20h2v1H8zM20 19h1v1h-1z"/></svg></div>
+                            </div>
+                        </div>
+                        <div class="pp-stamp"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>GENUINE</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls (shown only when JavaScript is running) -->
+        <div class="pp-wrap pp-slider-bar">
+            <div class="pp-slider-controls">
+                <button type="button" class="pp-ctl" data-prev aria-label="Previous slide">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <div class="pp-dots">
+                    <button type="button" class="pp-dot" data-dot aria-label="Show slide 1" aria-current="true"></button>
+                    <button type="button" class="pp-dot" data-dot aria-label="Show slide 2"></button>
+                    <button type="button" class="pp-dot" data-dot aria-label="Show slide 3"></button>
+                    <button type="button" class="pp-dot" data-dot aria-label="Show slide 4"></button>
+                </div>
+                <button type="button" class="pp-ctl" data-next aria-label="Next slide">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button type="button" class="pp-ctl" data-pause aria-label="Pause slideshow">
+                    <svg class="pp-ico-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    <svg class="pp-ico-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -115,5 +222,7 @@
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/hero-slider.js}" defer></script>
 </body>
 </html>
