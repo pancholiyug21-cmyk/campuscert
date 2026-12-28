@@ -70,4 +70,6 @@ public interface EventRepository extends JpaRepository<Event, Long> {
                                 @Param("category") String category,
                                 @Param("q") String q,
                                 Sort sort);
+    // Does this club have at least one event? (follows event.club.id)
+    boolean existsByClub_Id(Long clubId);
 }

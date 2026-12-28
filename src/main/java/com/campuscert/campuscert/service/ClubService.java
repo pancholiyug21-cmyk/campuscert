@@ -4,6 +4,7 @@ import com.campuscert.campuscert.dto.ClubForm;
 import com.campuscert.campuscert.model.AppUser;
 import com.campuscert.campuscert.model.Club;
 import com.campuscert.campuscert.repository.ClubRepository;
+import com.campuscert.campuscert.repository.EventRepository;
 import com.campuscert.campuscert.repository.UserRepository;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -16,10 +17,14 @@ public class ClubService {
 
     private final ClubRepository clubRepository;
     private final UserRepository userRepository;
+    private final EventRepository eventRepository;
 
-    public ClubService(ClubRepository clubRepository, UserRepository userRepository) {
+    public ClubService(ClubRepository clubRepository,
+                       UserRepository userRepository,
+                       EventRepository eventRepository) {
         this.clubRepository = clubRepository;
         this.userRepository = userRepository;
+        this.eventRepository = eventRepository;
     }
 
     // ---------- Public ----------
@@ -77,6 +82,19 @@ public class ClubService {
         Club club = findClub(clubId);
         club.reject();
         return club;
+    }
+
+    // Deletes a club, but only if no event belongs to it any more
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
+    public String delete(Long clubId) {
+        Club club = findClub(clubId);
+        if (eventRepository.existsByClub_Id(clubId)) {
+            throw new IllegalStateException(
+                    "\"" + club.getName() + "\" still has events. Delete its events first.");
+        }
+        clubRepository.delete(club);
+        return club.getName();
     }
 
     private Club findClub(Long clubId) {

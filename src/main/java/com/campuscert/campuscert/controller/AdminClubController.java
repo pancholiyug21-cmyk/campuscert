@@ -47,4 +47,14 @@ public class AdminClubController {
         }
         return "redirect:/admin/clubs";
     }
+    @PostMapping("/{id}/delete")
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            String name = clubService.delete(id);
+            redirectAttributes.addFlashAttribute("successMessage", "\"" + name + "\" deleted.");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+        }
+        return "redirect:/admin/clubs";
+    }
 }

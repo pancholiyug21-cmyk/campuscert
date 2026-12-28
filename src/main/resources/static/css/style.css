@@ -247,7 +247,8 @@ button.btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
 .empty { text-align: center; color: var(--muted); padding: 40px; }
 
 .actions-col { width: 1%; white-space: nowrap; }
-.actions { display: flex; gap: 8px; flex-wrap: nowrap; }
+.actions { white-space: nowrap; }
+.actions > * + * { margin-left: 8px; }
 .inline-form { display: inline; }
 
 /* ========== Status badges ========== */
