@@ -26,7 +26,7 @@ public class SecurityConfig {
 
                         // 2. PUBLIC: pages anyone can view
                         .requestMatchers(HttpMethod.GET, "/", "/events", "/events/*", "/clubs", "/verify", "/verify/*").permitAll()
-                        .requestMatchers("/signup", "/login", "/error", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/signup", "/login", "/error", "/css/**", "/js/**", "/img/**").permitAll()
 
                         // 3. Everything else: must be logged in
                         .anyRequest().authenticated()
