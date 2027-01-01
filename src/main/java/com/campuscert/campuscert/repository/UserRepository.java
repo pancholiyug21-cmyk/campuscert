@@ -13,4 +13,7 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
     boolean existsByEmail(String email);
 
     List<AppUser> findAllByOrderByCreatedAtAsc();
+
+    // How many admins who can actually log in? (used by the last-admin safety net)
+    long countByRoleAndEnabledTrue(String role);
 }

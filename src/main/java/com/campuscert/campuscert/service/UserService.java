@@ -15,10 +15,13 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EmailDomainPolicy emailDomainPolicy;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                       EmailDomainPolicy emailDomainPolicy) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.emailDomainPolicy = emailDomainPolicy;
     }
 
     public static String normalizeEmail(String email) {
@@ -33,6 +36,10 @@ public class UserService {
 
     @Transactional
     public AppUser register(SignupForm form) {
+        // Second lock: even if the controller check were skipped, the rule still holds
+        if (!emailDomainPolicy.isAllowed(form.getEmail())) {
+            throw new IllegalArgumentException("Please use your college email (" + emailDomainPolicy.describe() + ").");
+        }
         String hash = passwordEncoder.encode(form.getPassword());
         AppUser user = new AppUser(form.getFullName().trim(), normalizeEmail(form.getEmail()), hash);
         return userRepository.save(user);
@@ -50,7 +57,7 @@ public class UserService {
     public AppUser makeAdmin(Long userId) {
         AppUser user = findUser(userId);
         user.makeAdmin();
-        return user;   // no save() needed: see the explanation below
+        return user;   // no save() needed: dirty checking saves it at the end of the transaction
     }
 
     @Transactional
@@ -59,6 +66,11 @@ public class UserService {
         AppUser user = findUser(userId);
         if (user.getEmail().equals(currentUserEmail)) {
             throw new IllegalStateException("You can't remove your own admin role.");
+        }
+        // Safety net: never leave the college without an admin who can log in.
+        // (Counts only ENABLED admins: the disabled "CampusCert System" account from V6 doesn't count.)
+        if (user.isAdmin() && userRepository.countByRoleAndEnabledTrue(AppUser.ROLE_ADMIN) <= 1) {
+            throw new IllegalStateException("This is the last admin. Make someone else an admin first.");
         }
         user.makeStudent();
         return user;

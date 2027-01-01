@@ -25,6 +25,7 @@
                 <input type="email" th:field="*{email}" placeholder="you@college.edu"
                        th:classappend="${#fields.hasErrors('email')} ? 'input-error'">
                 <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error</p>
+                <p class="muted-small" th:if="${allowedDomains}" th:text="'Use your college email: ' + ${allowedDomains}">hint</p>
             </div>
 
             <div class="form-group">
