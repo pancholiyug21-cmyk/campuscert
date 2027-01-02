@@ -554,3 +554,241 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .logo-seal, .logo:hover .logo-seal { transition: none; }
 }
+/* =====================================================================
+   ALL OTHER PAGES (Poster Pop)
+   Restyles the shared building blocks from style.css, so every page
+   (events, forms, login, clubs, passes, scanner, verify, tables,
+   error pages) gets the same look without changing the templates.
+   ===================================================================== */
+
+/* Muted text: a bit darker, so it stays readable on the cream background */
+:root { --muted: #55555F; }
+
+/* ---------- Page headers ---------- */
+.page-header h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.02em; line-height: 1.05; }
+.page-header p  { color: var(--muted); font-size: 1.05rem; margin-top: 6px; }
+.back-link { color: var(--pop-ink); font-weight: 700; }
+.back-link:hover { color: #C2185B; }
+.card-title-link { color: var(--pop-ink); }
+.card-title-link:hover { color: #C2185B; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    background: var(--pop-ink);
+    border: var(--pop-border);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--pop-pink);
+    font-weight: 700;
+    transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { background: var(--pop-ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pop-pink); }
+button.btn { font-weight: 700; }
+
+.btn-outline, button.btn-outline {
+    background: #FFFFFF;
+    color: var(--pop-ink) !important;
+    border: var(--pop-border);
+    box-shadow: 4px 4px 0 var(--pop-ink);
+}
+.btn-outline:hover { background: #FFFFFF; color: var(--pop-ink) !important; box-shadow: 6px 6px 0 var(--pop-ink); }
+
+.btn-small { padding: 7px 14px; box-shadow: 3px 3px 0 var(--pop-pink); }
+.btn-outline.btn-small { box-shadow: 3px 3px 0 var(--pop-ink); }
+
+.btn-success { background: var(--pop-green); color: var(--pop-ink) !important; box-shadow: 4px 4px 0 var(--pop-ink); }
+.btn-success:hover { background: var(--pop-green); box-shadow: 6px 6px 0 var(--pop-ink); }
+.btn-danger { background: #D92D20; box-shadow: 4px 4px 0 var(--pop-ink); }
+.btn-danger:hover { background: #B42318; box-shadow: 6px 6px 0 var(--pop-ink); }
+
+.btn-disabled, .btn-disabled:hover {
+    background: #EDE7D6;
+    color: #55555F !important;
+    border: 3px dashed #8A8A93;
+    box-shadow: none;
+    transform: none;
+}
+.btn:focus-visible { outline: 3px solid var(--pop-blue); outline-offset: 3px; }
+
+/* ---------- Cards (events, clubs, certificates) ---------- */
+.card {
+    border: var(--pop-border);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--pop-ink);
+}
+.card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--pop-ink); }
+.card p { color: var(--muted); }
+.card h3 { font-size: 1.35rem; line-height: 1.2; }
+
+.badge {
+    background: var(--pop-yellow);
+    color: var(--pop-ink);
+    border: 2px solid var(--pop-ink);
+    font-weight: 700;
+}
+/* Every card in a grid gets the next colour: pink, green, yellow, ... */
+.grid > .card:nth-child(3n+1) .badge { background: var(--pop-pink); }
+.grid > .card:nth-child(3n+2) .badge { background: var(--pop-green); }
+.grid > .card:nth-child(3n+1) .btn:not(.btn-outline):not(.btn-success):not(.btn-disabled) { box-shadow: 4px 4px 0 var(--pop-pink); }
+.grid > .card:nth-child(3n+2) .btn:not(.btn-outline):not(.btn-success):not(.btn-disabled) { box-shadow: 4px 4px 0 var(--pop-green); }
+.grid > .card:nth-child(3n)   .btn:not(.btn-outline):not(.btn-success):not(.btn-disabled) { box-shadow: 4px 4px 0 var(--pop-yellow); }
+
+.club-avatar {
+    background: var(--pop-yellow);
+    color: var(--pop-ink);
+    border: var(--pop-border);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--pop-ink);
+}
+.grid > .card:nth-child(3n+1) .club-avatar { background: var(--pop-pink); }
+.grid > .card:nth-child(3n+2) .club-avatar { background: var(--pop-green); }
+
+/* ---------- Tabs + search bar ---------- */
+.tabs { border-bottom: var(--pop-border); gap: 8px; }
+.tabs a {
+    color: var(--pop-ink);
+    border: 3px solid transparent;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
+}
+.tabs a:hover { color: #C2185B; }
+.tabs a.active { background: var(--pop-ink); color: var(--pop-yellow); border-color: var(--pop-ink); }
+
+.filter-bar input[type="search"],
+.filter-bar select,
+.form-group input,
+.form-group select,
+.form-group textarea,
+.verify-form input,
+.manual-row input,
+.revoke-form textarea {
+    border: var(--pop-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--pop-ink);
+}
+.filter-bar input[type="search"]:focus,
+.filter-bar select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.verify-form input:focus,
+.manual-row input:focus,
+.revoke-form textarea:focus {
+    outline: none;
+    border-color: var(--pop-ink);
+    box-shadow: 4px 4px 0 var(--pop-blue);
+}
+.form-group label { font-weight: 700; }
+.input-error { border-color: #D92D20 !important; box-shadow: 4px 4px 0 #D92D20; }
+.error { color: #B42318; font-weight: 600; }
+
+/* ---------- Big white boxes: forms, details, login, verify, tables ---------- */
+.form-card, .detail-card, .auth-card, .verify-card, .table-card,
+.scanner-camera, .scanner-side, .panel, .verify-details {
+    border: var(--pop-border);
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--pop-ink);
+}
+.detail-card h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; line-height: 1.05; }
+.detail-grid { border-top: 3px dashed var(--pop-ink); border-bottom: 3px dashed var(--pop-ink); }
+.detail-label { color: var(--muted); font-weight: 600; }
+
+/* Login + sign-up: a yellow band on top of the card */
+.auth-card { position: relative; overflow: hidden; padding-top: 52px; }
+.auth-card::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 16px;
+    background: var(--pop-yellow);
+    border-bottom: var(--pop-border);
+}
+.auth-card h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
+.auth-switch a { color: var(--pop-ink); font-weight: 700; text-decoration: underline; }
+
+/* ---------- Tables ---------- */
+.table th { background: var(--pop-cream); color: var(--pop-ink); border-bottom: var(--pop-border); }
+.table td { border-bottom: 2px dashed #EFE6CF; }
+.you-tag { background: var(--pop-yellow); color: var(--pop-ink); border: 2px solid var(--pop-ink); }
+
+/* ---------- Status pills ---------- */
+.status { border: 2px solid var(--pop-ink); color: var(--pop-ink); font-weight: 700; }
+.status-published { background: var(--pop-green); color: var(--pop-ink); }
+.status-draft, .status-pending { background: var(--pop-yellow); color: var(--pop-ink); }
+.status-rejected { background: var(--pop-pink); color: var(--pop-ink); }
+.status-admin { background: var(--pop-ink); color: var(--pop-yellow); }
+.status-student { background: #FFFFFF; color: var(--pop-ink); }
+.role-badge { background: var(--pop-ink); color: var(--pop-yellow); }
+
+/* ---------- Alerts ---------- */
+.alert { border: var(--pop-border); border-radius: 14px; box-shadow: 4px 4px 0 var(--pop-ink); color: var(--pop-ink); font-weight: 600; }
+.alert-success { background: var(--pop-green); }
+.alert-error   { background: var(--pop-pink); }
+.alert-warning { background: var(--pop-yellow); }
+.alert-warning a { color: var(--pop-ink); }
+.registered-msg { color: #0B6B4A; font-weight: 700; }
+
+/* ---------- Certificates box on the event page ---------- */
+.cert-box { border: 3px dashed var(--pop-ink); border-radius: 18px; background: var(--pop-cream); }
+
+/* ---------- QR pass (ticket) ---------- */
+.ticket {
+    border: var(--pop-border);
+    border-radius: 22px;
+    box-shadow: 10px 10px 0 var(--pop-ink);
+}
+.ticket-header { background: var(--pop-blue); border-bottom: var(--pop-border); }
+.ticket-body { border-bottom: 3px dashed var(--pop-ink); }
+.ticket-note { color: var(--muted); }
+
+/* ---------- Scanner ---------- */
+.reader { border: var(--pop-border); border-radius: 14px; background: #2B2B2B; }
+.scan-result { border: var(--pop-border); border-radius: 16px; box-shadow: 4px 4px 0 var(--pop-ink); color: var(--pop-ink); }
+.scan-idle    { background: var(--pop-cream); color: var(--pop-ink); }
+.scan-ok      { background: var(--pop-green); color: var(--pop-ink); }
+.scan-already { background: var(--pop-yellow); color: var(--pop-ink); }
+.scan-error   { background: var(--pop-pink); color: var(--pop-ink); }
+.recent-list li { border-bottom: 2px dashed #EFE6CF; }
+.checked-in-badge { color: #0B6B4A; }
+
+/* ---------- Verify pages ---------- */
+.verify-card h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
+.verify-result {
+    border: var(--pop-border);
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--pop-ink);
+    color: var(--pop-ink);
+}
+.verify-result h1 { font-size: clamp(2rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+.verify-genuine  { background: var(--pop-green); border-color: var(--pop-ink); color: var(--pop-ink); }
+.verify-revoked  { background: var(--pop-yellow); border-color: var(--pop-ink); color: var(--pop-ink); }
+.verify-notfound { background: var(--pop-pink); border-color: var(--pop-ink); color: var(--pop-ink); }
+.verify-name { color: #C2185B; }
+.revoke-form { border: 3px dashed #D92D20; border-radius: 18px; }
+.revoke-form h3 { color: #B42318; }
+
+/* ---------- Error pages (403, 404, 429, 5xx) ---------- */
+.error-code {
+    display: inline-block;
+    font-size: clamp(4.5rem, 12vw, 7rem);
+    color: var(--pop-ink);
+    background: var(--pop-pink);
+    border: var(--pop-border);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--pop-ink);
+    padding: 6px 28px;
+    transform: rotate(-3deg);
+}
+.error-page h1 { font-size: 2.4rem; margin-top: 28px; }
+.error-page p { color: var(--muted); }
+
+/* ---------- Misc ---------- */
+.empty-state { color: var(--muted); font-size: 1.1rem; }
+.empty-state .btn { margin-top: 16px; }
+.nav-toggle { border: var(--pop-border); border-radius: 10px; color: var(--pop-ink); background: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .card { transition: none; }
+    .btn:hover, .card:hover { transform: none; }
+}
